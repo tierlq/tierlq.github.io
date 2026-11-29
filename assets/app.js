@@ -502,8 +502,9 @@ $("copy").onclick=()=>{
 
 /* Thanh dính: đo chiều cao để tiêu đề cột dính ngay bên dưới */
 // Đọc hết rồi mới ghi, và chỉ ghi khi đổi: ghi biến CSS ở gốc bắt tính lại kiểu cả trang, đọc sau khi ghi sẽ bắt bố cục lại ngay
-let barH=mq.matches?112:61,r1H=-1;   // khớp giá trị --barh đặt sẵn trong CSS: thường không phải ghi lại
+let barH=-1,r1H=-1;   // lần đo đầu so với --barh đặt sẵn trong CSS (đọc lúc kiểu đã tính xong, không tốn): khớp thì không phải ghi lại
 function measure(){const b=$("bar"),h=b.offsetHeight,h1=b.querySelector(".row1").offsetHeight;
+  if(barH<0)barH=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barh"))||0;
   if(h!==barH){barH=h;document.documentElement.style.setProperty("--barh",h+"px")}
   if(h1!==r1H){r1H=h1;b.style.setProperty("--r1h",h1+"px")}}
 try{new ResizeObserver(measure).observe($("bar"))}catch(e){addEventListener("resize",measure)}

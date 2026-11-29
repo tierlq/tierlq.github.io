@@ -37,9 +37,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" id="fontcss" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@200;300;400;500&family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Exa:wght@200;300;400;500&family=Be+Vietnam+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
-<script defer src="assets/boot.js?v=202611281145"></script>
-<script defer src="assets/data.js?v=202611281145"></script>
-<script defer src="assets/app.js?v=202611281145"></script>
+<script defer src="assets/boot.js?v=202611290956"></script>
+<script defer src="assets/data.js?v=202611290956"></script>
+<script defer src="assets/app.js?v=202611290956"></script>
 <style>
 /* Layout: hero toàn màn hình (thiên hà) → sân khấu "mạnh nhất mỗi đường" kiểu trình chiếu → thanh công cụ dính → lưới tier × đường.
    Tinh thần xe sang: đen tuyền, chữ in hoa giãn rộng, góc vuông, đường kẻ mảnh, chuyển động chậm */
@@ -1108,7 +1108,8 @@ body.picking .instbar{display:none}
 }
 /* Màn cảm ứng (điện thoại, máy tính bảng): mọi nút đủ 44px để chạm */
 @media (pointer:coarse){.mvrow button{min-height:44px}.filters .ic{min-height:44px}.log li button{position:relative}.log li button::after{content:"";position:absolute;inset:-12px -8px}}
-@media (max-width:719px){:root{--barh:112px;--gy:43.5%}}
+@media (max-width:719px){:root{--barh:158px;--gy:43.5%}}
+@media (max-width:374px){:root{--barh:157px}}   /* --barh đặt sẵn = chiều cao thật của thanh dính (2 hàng + hàng đường): khớp thì app.js không phải ghi lại ở gốc (ghi ở gốc bắt tính lại kiểu cả trang, ~50 ms trên điện thoại chậm). Đổi thanh dính thì đo lại; smoke.js báo nếu lệch */
 /* Mục lục liên kết và menu chân trang (liên kết thường để Google tìm thấy mọi trang) */
 .dir h3{margin:18px 0 6px;font:500 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .dir .faq-l{line-height:2;margin:0 0 6px}

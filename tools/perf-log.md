@@ -245,3 +245,36 @@ Không thấy tối ưu nào có số đo chứng minh, nên tuần này không 
 Ý tưởng để lần sau:
 - CSS nội tuyến 21,5 kB nén là phần lớn nhất của HTML trên đường găng. Có thể dò quy tắc CSS không dùng (CDP `CSS.startRuleUsageTracking` qua mọi chế độ, bảng chi tiết, menu, trang tối) — chỉ bỏ khi chắc chắn, phải so ảnh mọi trạng thái.
 - `icon-192.png` lazy: vẫn để dành.
+
+## 2026-11-29 — việc định kỳ Chủ nhật
+Đo bằng `tools/perf` (measure.js, trung vị 5 lần, bản 80b3100 — có mục Đoán tướng ở trang chủ, bảng tier lên trước sân khấu, nút Menu thứ hai ở thanh dính). Không tính Google Fonts và Google Analytics (môi trường đo không vào được).
+
+| | Điện thoại trước | Điện thoại sau | Máy tính trước | Máy tính sau |
+|---|---|---|---|---|
+| LCP / CLS | 448 ms / 0 | 444 ms / 0 | 108 ms / 0,009 | 116 ms / 0,009 |
+| TBT (measure.js, dao động lớn) | 176 ms | 223 ms | 7 ms | 0 ms |
+| Bảng tier có thẻ | 1212 ms | 1227 ms | 358 ms | 350 ms |
+| Mở bảng chi tiết (measure.js) | 202 ms | 289 ms | 167 ms | 198 ms |
+| Tải tới lúc bảng hiện | 99 kB / 5 | như cũ | 311 kB / 55 | như cũ |
+| Tổng sau 3 giây | 194 kB / 25 | như cũ | 635 kB / 58 | như cũ |
+TBT và "mở bảng chi tiết" của measure.js nhảy giữa các lần chạy (xem 22/11), nên quyết định dựa trên A/B xen kẽ bên dưới, không dựa trên bảng này.
+
+So với 22/11: máy tính "tải tới lúc bảng hiện" 94 kB / 5 → 311 kB / 55 yêu cầu, điện thoại tổng sau 3 giây 146 → 194 kB. Không phải lỗi: từ 27/11 bảng tier nằm ngay dưới đầu trang (y ≈ 1.440 px)
+nên ảnh chân dung `loading="lazy"` nằm trong ngưỡng tải trước của Chrome (~1.250–2.500 px) được tải ngay (máy tính ~50 ảnh p/, điện thoại ~52). Ảnh nhỏ (~4 kB), là ảnh người xem sẽ thấy ngay khi cuộn; không đổi.
+
+Đã làm: `--barh` đặt sẵn trong CSS khớp chiều cao thật của thanh dính trên điện thoại (112 → 158 px, ≤374 px: 157 px).
+- Vì sao: trace (invalidationTracking) cho thấy lúc mở trang trên điện thoại `measure()` (app.js) ghi `--barh` vào `style` của `<html>` vì giá trị đặt sẵn 112 px không còn đúng
+  (thanh dính thành 2 hàng + hàng đường từ 27–28/11, cao 157–158 px). Đổi biến CSS ở gốc bắt tính lại kiểu cả 1.095 phần tử (47–62 ms ở CPU chậm 4×, hiện trong hồ sơ dưới tên `center` vì ResizeObserver của thiên hà đọc `offsetHeight` ngay sau đó).
+  Máy tính (61 px) vốn đã khớp nên không bị.
+- app.js: giá trị so sánh lần đầu đọc từ CSS (`getComputedStyle(...).getPropertyValue("--barh")` trong lần đo đầu, lúc kiểu đã tính xong) thay cho hằng số 112/61 viết tay, để chỉ phải sửa một chỗ.
+- smoke.js: báo lỗi nếu sau khi tải `<html>` có `--barh` ghi bằng mã (tức số trong CSS lệch chiều cao thanh dính) ở 1440 và 390 px — sửa thanh dính thì nhớ sửa số trong CSS.
+- Kết quả A/B xen kẽ (điện thoại 390 px, CPU 4×, 4G chậm; cũ → mới): tổng tính lại kiểu lúc mở trang 190 → 132 ms và 202 → 139 ms (2 lượt × 8 cặp), số phần tử tính lại 2.750 → 1.704;
+  TBT 205 → 192 ms (12 cặp) và 254 → 165 ms (16 cặp); bảng có thẻ 1238 → 1203 và 1310 → 1237 ms; LCP như cũ (456/476 → 476/460, trong mức dao động). Máy tính không đổi.
+- Kiểm tra: all.sh TẤT CẢ ĐẠT (181/181 bảng chi tiết ở 1440/390, 5 slide, Đoán tướng 3 chế độ); không còn ghi `--barh` ở 320–1920 px; ảnh chụp trước/sau 1440/390/360 sáng/tối:
+  phần bảng tier trùng từng điểm ảnh ở 390/360 (1440 khác ≤19 điểm ảnh do ảnh tải lệch nhịp), đầu trang chỉ khác hạt thiên hà ngẫu nhiên; vị trí hàng tên đường dính như cũ;
+  không lỗi JS/CSP; `#tuong-zata-mid` mở bảng chi tiết; tải ảnh tier list ra tệp ở 1440 và 390.
+Lưu ý: trên máy thật font dự phòng (Roboto, SF) có thể làm hàng đường cao lệch 1 px so với máy đo; khi đó mã vẫn ghi lại như trước (không xấu hơn), chỉ mất phần lợi.
+Ý tưởng để lần sau:
+- Lần bố cục bắt buộc ở `document.fonts.ready.then(fitNames)` (~60–100 ms CPU chậm, dòng cuối phần khởi tạo app.js) vẫn là phần lớn nhất; đã thử dời 01/11 và 08/11 (chỉ chuyển việc), đừng làm lại nếu không có cách mới.
+- `--r1h` vẫn ghi mỗi lần mở trang (chỉ trên `#bar`, vài chục phần tử, rẻ) — để nguyên.
+- CSS nội tuyến không dùng (ý tưởng 22/11) và `icon-192.png` lazy: vẫn để dành.

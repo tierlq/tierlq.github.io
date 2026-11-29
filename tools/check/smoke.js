@@ -36,6 +36,9 @@ const errs = [], log = (...a) => console.log(...a);
     if (home.slides !== 5) bad(`có ${home.slides} slide (cần 5)`);
     if (!home.cards) bad('bảng không có thẻ tướng');
     if (home.ov) bad('trang chủ tràn ngang');
+    // --barh đặt sẵn trong CSS phải bằng chiều cao thật của thanh dính: lệch thì app.js ghi lại ở <html>, bắt tính lại kiểu cả trang lúc mở (~50 ms điện thoại chậm, perf-log 29/11/2026)
+    { const bh = await p.evaluate(() => [document.documentElement.style.getPropertyValue('--barh'), document.getElementById('bar').offsetHeight]);
+      if (bh[0]) bad(`thanh dính cao ${bh[1]}px, khác --barh đặt sẵn trong CSS (index.html, dòng "@media (max-width:719px){:root{--barh:…"): sửa số trong CSS cho khớp`); }
     // mở mọi bảng chi tiết
     const res = await p.evaluate(async (noCn) => {
       const out = { n: 0, bad: [], srcs: new Set() };
