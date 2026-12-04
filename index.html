@@ -1119,11 +1119,8 @@ body.picking .instbar{display:none}
 @media (pointer:coarse){.foot-l a{min-height:44px;display:inline-flex;align-items:center}}
 
 /* Rà lỗi điện thoại 30/10 (việc định kỳ) */
-@media (max-width:480px){
-  /* Ô tìm chỉ rộng 42–96px (màn 320px chữ gõ vào không hiện): khi đang gõ thì tạm ẩn Meta/Tự xếp/Số liệu cho ô tìm giãn hết hàng */
-  .row1:has(#q:focus) .seg{display:none}
-  .row1:has(#q:focus) .search{max-width:none}
-}
+/* (30/10 từng ẩn Meta/Tự xếp/Số liệu khi gõ tìm vì ô tìm quá hẹp. Từ 27/11 ô tìm có hàng riêng nên đã bỏ: ẩn hàng làm ô tìm nhảy lên 49px
+   dưới ngón tay, và đang gõ mà chạm Lọc thì bàn phím đóng, hàng hiện lại, nút trượt xuống nên cú chạm rơi trượt — rà điện thoại 05/12/2026) */
 @media (pointer:coarse){
   .search kbd{display:none}                            /* phím tắt "/" vô nghĩa trên màn cảm ứng (xoay ngang vẫn hiện) */
   .modal .mtop button{width:44px;height:44px}          /* xoay ngang: nút chia sẻ/‹ ›/× trong bảng chi tiết chỉ 38px */

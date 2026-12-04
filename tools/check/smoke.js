@@ -39,6 +39,10 @@ const errs = [], log = (...a) => console.log(...a);
     // --barh đặt sẵn trong CSS phải bằng chiều cao thật của thanh dính: lệch thì app.js ghi lại ở <html>, bắt tính lại kiểu cả trang lúc mở (~50 ms điện thoại chậm, perf-log 29/11/2026)
     { const bh = await p.evaluate(() => [document.documentElement.style.getPropertyValue('--barh'), document.getElementById('bar').offsetHeight]);
       if (bh[0]) bad(`thanh dính cao ${bh[1]}px, khác --barh đặt sẵn trong CSS (index.html, dòng "@media (max-width:719px){:root{--barh:…"): sửa số trong CSS cho khớp`); }
+    // điện thoại: chạm ô Tìm không được làm hàng công cụ đổi chỗ (trước 05/12/2026 hàng Meta/Tự xếp/Số liệu bị ẩn khi gõ: ô tìm nhảy 49px,
+    // và đang gõ mà chạm Lọc thì nút trượt xuống lúc bàn phím đóng, cú chạm rơi trượt, bộ lọc không mở)
+    if (w < 500) { const mv = await p.evaluate(() => { const f = document.getElementById('ftoggle'), bar = document.getElementById('bar'), rel = () => f.getBoundingClientRect().top - bar.getBoundingClientRect().top, y0 = rel(); document.getElementById('q').focus({ preventScroll: true }); const y1 = rel(); document.getElementById('q').blur(); return Math.abs(y1 - y0); });
+      if (mv > 1) bad(`chạm ô Tìm làm nút Lọc dời ${Math.round(mv)}px (hàng công cụ đổi bố cục khi gõ)`); }
     // mở mọi bảng chi tiết
     const res = await p.evaluate(async (noCn) => {
       const out = { n: 0, bad: [], srcs: new Set() };
