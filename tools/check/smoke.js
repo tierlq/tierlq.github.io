@@ -133,6 +133,18 @@ const errs = [], log = (...a) => console.log(...a);
       const tt = await p.evaluate(() => { const t = document.getElementById('totop'), hid = t.hidden; t.hidden = false; const L = t.getBoundingClientRect().left; t.hidden = hid;
         const r = document.createRange(); r.selectNodeContents(document.querySelector('table.stats tbody td:last-child')); return L - r.getBoundingClientRect().right; });
       if (tt < 4) bad(`nút lên đầu trang che số cột cuối bảng Số liệu (cách ${Math.round(tt)}px)`);
+    } else {
+      // điện thoại: cuộn ngược lên thì nút lên đầu trang hiện, ngừng cuộn 2,5 giây thì tự ẩn để không che chữ
+      const y0 = await p.evaluate(() => scrollY);
+      await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight - innerHeight * 3)); await p.waitForTimeout(200);
+      for (let k = 1; k <= 6; k++) { await p.evaluate(d => scrollBy(0, d), -60); await p.waitForTimeout(40); }
+      await p.waitForTimeout(150);
+      const on = await p.evaluate(() => !document.getElementById('totop').hidden);
+      await p.waitForTimeout(2800);
+      const off = await p.evaluate(() => document.getElementById('totop').hidden);
+      if (!on) bad('điện thoại: cuộn ngược lên mà nút lên đầu trang không hiện');
+      if (!off) bad('điện thoại: nút lên đầu trang không tự ẩn sau khi ngừng cuộn');
+      await p.evaluate(y => scrollTo(0, y), y0); await p.waitForTimeout(150);
     }
     // nút "Game rank" ở chế độ Số liệu: đủ tướng, bỏ cột Trận, có ghi nguồn, sắp xếp được, không tràn ngang; bấm lại ĐTDV thì cột Trận trở về
     await p.click('#board [data-src="rank"]'); await p.waitForTimeout(200);

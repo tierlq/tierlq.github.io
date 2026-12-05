@@ -738,7 +738,7 @@ if(revIO)document.querySelectorAll(".sec-h,.legend-strip,.filters,.box").forEach
   const vis={hero:true,stage:false,band:false};
   try{const io=new IntersectionObserver(es=>{es.forEach(en=>{vis[en.target.dataset.fx]=en.isIntersecting});req()},{rootMargin:"100px"});
     hero.dataset.fx="hero";stage.dataset.fx="stage";band.dataset.fx="band";[hero,stage,band].forEach(el=>io.observe(el))}catch(e){vis.stage=vis.band=true}
-  let ticking=false,maxS=1,vh=innerHeight,lastY=scrollY,acc=0,dirUp=false,stickY=0;
+  let ticking=false,maxS=1,vh=innerHeight,lastY=scrollY,acc=0,dirUp=false,stickY=0,topIdle=0;
   const barEl=$("bar"),qEl=$("q"),filt=$("filters");let sImg=null,sTxt=null,lastTi="",lastTt="";
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
   const measureDoc=()=>{vh=innerHeight;maxS=Math.max(1,root.scrollHeight-vh);stickY=sentinel.getBoundingClientRect().top+scrollY};
@@ -748,7 +748,9 @@ if(revIO)document.querySelectorAll(".sec-h,.legend-strip,.filters,.box").forEach
     const dy=y-lastY;lastY=y;if(dy&&Math.sign(dy)!==Math.sign(acc))acc=0;acc+=dy;if(acc<-12)dirUp=true;else if(acc>12)dirUp=false;
     const m=mq.matches;
     // Điện thoại: chỉ hiện nút lên đầu trang khi đang cuộn ngược lên và không che sân khấu
+    // và tự ẩn sau 2,5 giây ngừng cuộn để không che chữ góc phải dưới khi đang đọc (rà UI/UX 05/12/2026)
     const showTop=m?dirUp&&y>vh*1.5&&!vis.stage&&!document.body.classList.contains("picking"):y>vh*0.9;if(totop.hidden===showTop)totop.hidden=!showTop;
+    clearTimeout(topIdle);if(m&&showTop)topIdle=setTimeout(()=>{if(document.activeElement!==totop)totop.hidden=true},2500);
     // Điện thoại: cuộn xuống trong bảng thì ẩn hàng chế độ/tìm/lọc, cuộn lên thì hiện lại
     const cp=m&&!dirUp&&y>stickY+160&&document.activeElement!==qEl&&!filt.classList.contains("open");
     if(barEl.classList.contains("compact")!==cp)barEl.classList.toggle("compact",cp);
