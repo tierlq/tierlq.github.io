@@ -465,7 +465,9 @@ const GAMEP = [
   const others = cur => `<h2>Các cách chơi khác</h2>
 <ul class="links">${GAMEP.filter(([d]) => d !== cur).map(([d, , n]) => `<li><a href="/${d}/">${esc(n)}</a></li>`).join('')}<li><a href="/doan-tuong/#lt">Chơi liên tục, không giới hạn số tướng</a></li></ul>`;
   const src = `Tier lấy từ Bảng Tier ngày ${upd} (cách tính ở <a href="/phuong-phap/">Phương pháp</a>); phe theo Wiki Liên Quân Mobile tiếng Việt; giới tính, tầm đánh và năm ra mắt (bản quốc tế) theo wiki Arena of Valor và Liquipedia, người biên tập bổ sung chỗ wiki thiếu; ảnh chiêu thức lấy từ Học viện Garena.`;
+  // skills.js tải song song ngay từ HTML (không đợi game.js chạy xong mới xin): trò chơi hiện đủ sớm hơn ~200 ms trên điện thoại chậm (perf-log 06/12/2026)
   const scripts = `<script defer src="/assets/data.js?v=${gv}"></script>
+<script defer src="/assets/skills.js?v=${gv}"></script>
 <script defer src="/assets/game.js?v=${gv}"></script>`;
   const nav = cur => `<nav class="dt-sw" aria-label="Chọn mục"><a href="/">Bảng tier</a><a href="/doan-tuong/"${cur ? ' aria-current="page"' : ''}>Đoán tướng</a></nav>`;
   const gfaq = [
@@ -477,7 +479,7 @@ const GAMEP = [
     ['Có cần tài khoản không?', 'Không. Kết quả, chuỗi ngày đúng và kỷ lục lưu trên trình duyệt của bạn; xoá dữ liệu trình duyệt hoặc đổi máy thì mất.'],
   ];
   const body = {
-    co: `<div id="dt" class="dt" data-mode="co" aria-live="polite"><p>Đang tải trò chơi… Cần bật JavaScript để chơi.</p></div>
+    co: `<div id="dt" class="dt dt-wait" data-mode="co" aria-live="polite"><p>Đang tải trò chơi… Cần bật JavaScript để chơi.</p></div>
 <p>Trò chơi đoán tướng Liên Quân mỗi ngày, giống LoLdle của Liên Minh Huyền Thoại: cả nước cùng một tướng bí ẩn, đề mới lúc 0 giờ. Có ba cách chơi, mỗi cách một đề, và chế độ Chơi liên tục để đoán bao nhiêu tướng tùy thích.</p>
 <h2>Cách chơi</h2>
 <ul>
@@ -491,7 +493,7 @@ const GAMEP = [
 <h2>Hỏi nhanh</h2>
 ${gfaq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n')}
 ${others('doan-tuong')}`,
-    chieu: `<div id="dt" class="dt" data-mode="chieu" aria-live="polite"><p>Đang tải trò chơi… Cần bật JavaScript để chơi.</p></div>
+    chieu: `<div id="dt" class="dt dt-wait" data-mode="chieu" aria-live="polite"><p>Đang tải trò chơi… Cần bật JavaScript để chơi.</p></div>
 <p>Nhìn biểu tượng một kỹ năng, đoán xem đó là chiêu của tướng Liên Quân nào. Cả nước cùng một đề, đổi lúc 0 giờ; muốn luyện thêm thì bật Chơi liên tục.</p>
 <h2>Cách chơi đoán tướng qua kỹ năng</h2>
 <ul>
@@ -503,7 +505,7 @@ ${others('doan-tuong')}`,
 </ul>
 <p>Mẹo: để ý màu và hình trên biểu tượng (lửa, băng, sấm, vũ khí…). Muốn ôn thì bấm vào tướng trên <a href="/">Bảng Tier</a>, mục "Bộ chiêu thức" có biểu tượng và tóm tắt từng chiêu. ${src}</p>
 ${others('doan-tuong/ky-nang')}`,
-    anh: `<div id="dt" class="dt" data-mode="anh" aria-live="polite"><p>Đang tải trò chơi… Cần bật JavaScript để chơi.</p></div>
+    anh: `<div id="dt" class="dt dt-wait" data-mode="anh" aria-live="polite"><p>Đang tải trò chơi… Cần bật JavaScript để chơi.</p></div>
 <p>Một góc ảnh tướng Liên Quân được phóng thật to, bạn đoán xem là tướng nào. Mỗi lượt đoán sai ảnh thu nhỏ lại để lộ thêm. Đề mới lúc 0 giờ, có Chơi liên tục.</p>
 <h2>Cách chơi đoán tướng qua hình ảnh</h2>
 <ul>

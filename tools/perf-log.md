@@ -278,3 +278,39 @@ Lưu ý: trên máy thật font dự phòng (Roboto, SF) có thể làm hàng đ
 - Lần bố cục bắt buộc ở `document.fonts.ready.then(fitNames)` (~60–100 ms CPU chậm, dòng cuối phần khởi tạo app.js) vẫn là phần lớn nhất; đã thử dời 01/11 và 08/11 (chỉ chuyển việc), đừng làm lại nếu không có cách mới.
 - `--r1h` vẫn ghi mỗi lần mở trang (chỉ trên `#bar`, vài chục phần tử, rẻ) — để nguyên.
 - CSS nội tuyến không dùng (ý tưởng 22/11) và `icon-192.png` lazy: vẫn để dành.
+
+## 2026-12-06 — việc định kỳ Chủ nhật
+Đo bằng `tools/perf` (measure.js, trung vị 5 lần, bản 71b78f3). Không tính Google Fonts và Google Analytics (môi trường đo không vào được).
+
+Trang chủ (không đổi mã tuần này, chỉ đổi `?v=`):
+| | Điện thoại (390px, CPU chậm 4×, 4G chậm) | Máy tính (1440px) |
+|---|---|---|
+| LCP / CLS | 424 ms / 0 | 72 ms / 0,009 |
+| TBT | 83 ms | 0 ms |
+| Bảng tier có thẻ | 1090 ms | 301 ms |
+| Mở bảng chi tiết (measure.js) | 212 ms | 130 ms |
+| Tải tới lúc bảng hiện | 99 kB / 5 | 311 kB / 55 |
+| Tổng sau 3 giây | 194 kB / 25 | 635 kB / 58 |
+Như 29/11 (trong mức dao động). Thay đổi tuần qua (nút lên đầu trang tự ẩn) chỉ thêm một `setTimeout` trong vòng cuộn đã gộp theo rAF — không đáng kể.
+
+Đo lần đầu 3 trang Đoán tướng (`/doan-tuong/`, `/ky-nang/`, `/hinh-anh/`) và tìm ra lỗi nhảy trang lớn:
+- Lưu ý cách đo: Playwright giả lập điện thoại (`isMobile` + `hasTouch`) đánh dấu mọi layout shift là `hadRecentInput: true`, nên measure.js và mọi số CLS điện thoại trước đây luôn ra 0 dù trang có nhảy.
+  Muốn biết CLS điện thoại thật phải cộng cả shift có `hadRecentInput` (không có thao tác nào trong lúc đo). Trang chủ đếm theo cách này vẫn ≈0,01 (chỉ tiêu đề) — không bị.
+- Lỗi: HTML chỉ có dòng "Đang tải trò chơi…" (26 px) ở `#dt`; game.js vẽ khung, rồi mới xin `skills.js` (36,5 kB nén), tải xong mới vẽ đủ (`start()`). Trình duyệt vẽ trang trước đó, nên đoạn giới thiệu / Cách chơi bên dưới bị đẩy xuống ~600 px, hai lần.
+  CLS: điện thoại 0,54 / 0,42 / 0,41 (Cổ điển / Kỹ năng / Hình ảnh), máy tính 0,165 / 0,11 / 0,164 — mức "kém" của Google là > 0,25, "cần cải thiện" > 0,1.
+
+Đã làm:
+1. `skills.js` tải song song ngay từ HTML (`<script defer>` trước game.js, do `build.js` sinh) thay vì game.js tự xin sau khi chạy. game.js vẫn giữ đường tải dự phòng cũ (nếu SKILLS chưa có).
+   Trò chơi hiện đủ (có hàng 3 chế độ) trên điện thoại chậm: 1131 → 931 ms (trung vị 6 cặp xen kẽ, cả 3 trang như nhau); máy tính như cũ. FCP/LCP như cũ (676–704 ms), TBT 0.
+2. Giữ sẵn chỗ: `#dt` có lớp `dt-wait` (build.js), `game.css` đặt `min-height` theo cách chơi và bề rộng (bằng chiều cao trò chơi lúc chưa đoán, lấy thấp hơn chút), game.js bỏ lớp khi vẽ.
+   Đã dò từng bề rộng 320–1440: vị trí phần tử ngay dưới trò chơi lúc chưa có JS so với lúc đã vẽ lệch 0 px ở ≥720 px, 1–24 px ở điện thoại (trước: 15–135 px chỉ riêng khung, chưa tính lúc chỉ có dòng "Đang tải").
+   CLS (đếm cả shift như trên, 6 cặp xen kẽ): điện thoại 0,54 → 0 / 0,42 → 0,045 / 0,41 → 0; máy tính 0,165 → 0 / 0,11 → 0,008 / 0,164 → 0.
+   Phần còn lại ở Kỹ năng là ảnh chiêu Garena không tải được trong môi trường đo (hiện chữ thay ảnh) — trên máy thật ảnh có kích thước cố định.
+   Hình ảnh điện thoại còn được LCP 1804 → 1580 ms (ảnh hiện sớm hơn nhờ 1).
+- Kiểm tra: all.sh TẤT CẢ ĐẠT (181/181 bảng chi tiết, Đoán tướng 3 chế độ, Chơi liên tục); smoke.js thêm điều kiện: sau khi vẽ không còn `dt-wait` và có `SKILLS`.
+  Ảnh chụp trạng thái cuối trước/sau 1440/390 sáng/tối, trang chủ + 3 trang Đoán tướng: trùng từng điểm ảnh. Không lỗi JS/CSP. Đổi `?v=` 202612051500 → 202612061000.
+- Bảo trì: đổi bố cục trò chơi (thêm hàng, đổi cỡ khung) thì đo lại chiều cao `#dt` lúc chưa đoán ở 320/360/390/430/480/720/1440 px và sửa số `.dt-wait` trong game.css (lệch vài chục px chỉ làm trang nhảy nhẹ, không hỏng gì).
+Ý tưởng để lần sau:
+- Thêm vào measure.js một số CLS "đếm cả hadRecentInput" cho điện thoại, và đo cả `/doan-tuong/` mỗi tuần.
+- Trang con (trang tướng, trang đường) chưa đo CLS điện thoại theo cách mới — kiểm một lượt.
+- CSS nội tuyến không dùng ở trang chủ và `icon-192.png` lazy: vẫn để dành.

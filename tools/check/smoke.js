@@ -236,6 +236,8 @@ const errs = [], log = (...a) => console.log(...a);
     await p.goto(B + '/doan-tuong/', { waitUntil: 'load' });
     await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'load' });
     await p.waitForFunction(() => window.__dt && document.querySelectorAll('.dt-mode').length === 3, null, { timeout: 10000 });
+    // chỗ giữ sẵn (dt-wait, game.css) phải bỏ khi trò chơi đã vẽ, và skills.js phải có sẵn (tải song song từ HTML)
+    if (await p.evaluate(() => document.getElementById('dt').classList.contains('dt-wait') || typeof SKILLS === 'undefined')) bad('Đoán tướng: còn lớp dt-wait hoặc chưa có SKILLS');
     const dtN = await p.evaluate(() => ({ noAttr: __dt.noAttr(), n: __dt.names().length, keys: new Set(HEROES.map(h => h.key)).size, fb: __dt.names().filter(x => /Flowborn/.test(x)).length }));
     await p.waitForSelector('.dt-bg img.on', { state: 'attached', timeout: 5000 }).catch(() => bad('Đoán tướng: ảnh nền không hiện'));
     if (await p.evaluate(() => { const k = (document.querySelector('.dt-bg img.on').getAttribute('src').match(/\/s\/([a-z-]+)\.webp/) || [])[1]; return ['co', 'chieu', 'anh'].some(m => __dt.answer(m) === k || (k === 'flowborn-ad' && __dt.answer(m) === 'flowborn')); })) bad('Đoán tướng: ảnh nền trùng đáp án');

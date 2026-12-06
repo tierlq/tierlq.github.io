@@ -152,7 +152,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   setInterval(() => { if (!document.hidden && !calm.matches) setBg(true); }, 30000);
 
-  root.textContent = "";
+  root.textContent = ""; root.classList.remove("dt-wait");   // dt-wait: chỗ giữ sẵn trong game.css để trang không nhảy khi trò chơi hiện
   const tabs = el("div", "dt-modes"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Chế độ chơi");
   const panel = el("section", "dt-panel");
   const form = el("form", "dt-form"); form.setAttribute("autocomplete", "off");

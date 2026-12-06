@@ -13,6 +13,14 @@ body.dtg{--bg:#05070c;--fg:#f3efe4;--muted:#b4b1a8;--line:rgba(231,207,154,.22);
 .dt-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,12,.35) 0%,rgba(5,7,12,.6) 55%,#05070c 100%)}
 
 .dt{max-width:620px;margin:0 auto;text-align:center}
+/* Giữ sẵn chỗ cho trò chơi trước khi game.js vẽ (lớp dt-wait do build.js đặt, game.js bỏ): trước đây chữ bên dưới bị đẩy xuống ~600 px
+   khi trò chơi hiện, CLS 0,09–0,5 (perf-log 06/12/2026). Số = chiều cao trò chơi lúc chưa đoán, lấy thấp hơn một chút; đổi bố cục trò chơi thì đo lại. */
+.dt-wait{display:flow-root;min-height:759px}.dt-wait[data-mode=chieu]{min-height:586px}.dt-wait[data-mode=anh]{min-height:729px}
+.dt-wait>p{margin:18px 0 0}
+@media (max-width:719px){.dt-wait{min-height:737px}.dt-wait[data-mode=chieu]{min-height:564px}.dt-wait[data-mode=anh]{min-height:min(calc(413px + 50vw),676px)}}
+@media (max-width:430px){.dt-wait{min-height:750px}.dt-wait[data-mode=chieu]{min-height:578px}}
+@media (max-width:389px){.dt-wait{min-height:852px}}
+@media (max-width:359px){.dt-wait{min-height:870px}}
 .dt [hidden]{display:none!important}
 .dt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
