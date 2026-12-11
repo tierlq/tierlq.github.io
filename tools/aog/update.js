@@ -1,7 +1,7 @@
 // Tự cập nhật số liệu ĐTDV (SRC.aog) từ API Liquipedia — kể cả tự đổi mùa và tự đánh dấu hết mùa, không cần người nhớ.
 // Chạy: node tools/aog/update.js [--file <html>] [--dry]   (GitHub Actions .github/workflows/aog.yml chạy mỗi sáng)
 //
-// Mỗi lần chạy gọi API MediaWiki của Liquipedia 3 lần, cách nhau vài giây (đúng điều khoản API: User-Agent có liên hệ,
+// Mỗi lần chạy gọi API MediaWiki của Liquipedia 3 lần, cách nhau vài giây (bị 429/5xx thì chờ và thử lại tối đa 3 lần, xem api()) (đúng điều khoản API: User-Agent có liên hệ,
 // gzip, lệnh parse nặng tối đa 1 lần/30 giây, không đọc trang HTML thường):
 //   1. list=allpages (nhẹ): tìm mùa ĐTDV mới nhất có trang "<năm>/<Spring|Summer|Winter>/Statistics".
 //   2. action=parse (nặng): đọc bảng Hero Statistics của mùa đang dùng (hoặc mùa mới).
@@ -34,10 +34,28 @@ const seasonOf = page => {
   return m && SEASON[m[2]] ? { y: +m[1], n: m[2], ord: +m[1] * 10 + SEASON[m[2]][0], vi: `mùa ${SEASON[m[2]][1]} ${m[1]}` } : null;
 };
 
+// Liquipedia giới hạn số lần gọi theo địa chỉ IP. Máy chạy GitHub Actions dùng chung IP với người khác nên đôi khi bị trả 429
+// (Too Many Requests) ngay lần gọi đầu dù mình chỉ gọi 3 lần/ngày (lỗi 29/11, 02/12, 04/12/2026). Gặp 429 hoặc lỗi máy chủ 5xx
+// thì chờ rồi thử lại (theo Retry-After nếu có, không thì 1, 2, 4 phút); hết lượt thử mới báo đỏ.
+const RETRY_WAIT = (CFG.retryWaitSec || [60, 120, 240]).map(s => s * 1000);
 async function api(params) {
   const url = `https://liquipedia.net/${CFG.wiki}/api.php?format=json&formatversion=2&` + new URLSearchParams(params);
-  const r = await fetch(url, { headers: { 'User-Agent': CFG.userAgent, 'Accept-Encoding': 'gzip' } });
-  if (!r.ok) fail(`API Liquipedia trả về ${r.status} ${r.statusText} (${params.action}${params.list ? ' ' + params.list : ''})`);
+  const what = `${params.action}${params.list ? ' ' + params.list : ''}`;
+  let r;
+  for (let i = 0; ; i++) {
+    let why;
+    try {
+      r = await fetch(url, { headers: { 'User-Agent': CFG.userAgent, 'Accept-Encoding': 'gzip' } });
+      if (r.ok) break;
+      if (r.status !== 429 && r.status < 500) fail(`API Liquipedia trả về ${r.status} ${r.statusText} (${what})`);
+      why = `${r.status} ${r.statusText}`;
+    } catch (e) { r = null; why = 'lỗi mạng: ' + (e.cause && e.cause.code || e.message); }
+    if (i >= RETRY_WAIT.length) fail(`API Liquipedia trả về ${why} (${what}), đã thử ${i + 1} lần`);
+    const ra = r && +r.headers.get('retry-after');
+    const wait = ra > 0 ? Math.min(ra * 1000, 300e3) : RETRY_WAIT[i];
+    console.log(`Liquipedia trả về ${why} (${what}), chờ ${Math.round(wait / 1000)} giây rồi thử lại (lần ${i + 2}/${RETRY_WAIT.length + 1}).`);
+    await sleep(wait);
+  }
   const j = await r.json();
   if (j.error) fail('API Liquipedia báo lỗi: ' + JSON.stringify(j.error));
   return j;
