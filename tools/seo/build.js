@@ -406,6 +406,7 @@ writePage('phuong-phap', pageShell({ title: 'Phương pháp xếp tier Liên Qu�
 <li><b>Chỉnh tay của người biên tập</b> ghi đè mọi quy tắc trên và được giữ khi cập nhật số liệu.</li></ul>
 <h2 id="chinh-tay">Chỉnh tay hiện tại</h2><p>${manualList.join(' · ')}.</p>
 <h2>Tướng đang ghi đường phụ</h2><p>${secList.join(' · ')}.</p>
+<h2 id="cam-ket">Cam kết</h2><p>Không ai trả tiền được để nâng hay hạ tier của một tướng, và web không nhận tiền để đổi thứ tự hay nội dung bảng tier. Nếu sau này có bài viết hay nội dung được tài trợ, nội dung đó sẽ được gắn nhãn "Tài trợ" rõ ràng và tách khỏi bảng tier.</p>
 <h2>Điều không ảnh hưởng tier</h2><ul class="items">
 <li>Liên kết tiếp thị và hoa hồng. Hiện có trang ${affItems.length ? '<a href="/phu-kien/">Phụ kiện</a>' : 'Phụ kiện (khi có)'} và khối "Phụ kiện gợi ý" ở cuối trang từng tướng và cuối bảng chi tiết từng tướng, đều ghi rõ là liên kết tiếp thị và tách khỏi bảng tier.</li>
 <li>Bậc T0–T4 của Garena (cột Garena ở chế độ Số liệu, bảng chi tiết và trang từng tướng): chỉ để xem, không tính vào điểm, vì đó là cách Garena gộp chính các số thắng, chọn, cấm đã vào điểm ở trên.</li>
