@@ -204,6 +204,10 @@ for (const h of HEROES) {
   for (const [n, c] of [[4, 3], [3, 3], [2, 3], [1, 3], [3, 2], [2, 2], [1, 2], [0, 3], [0, 2], [0, 1], [0, 0]]) { desc = mkDesc(n, c); if (desc.length <= 160) break; }
   const img = has('s', h) ? `${SITE}/s/${skey(h)}.webp` : `${SITE}/og.jpg`;
   const ban = has('s2', h) ? `/s2/${skey(h)}.webp` : has('s', h) ? `/s/${skey(h)}.webp` : '';
+  // Ảnh bìa rộng tối đa 760px (CSS): máy mật độ điểm ảnh thấp (máy tính 1×, điện thoại 2×) lấy s/ 960px (~18 kB) thay vì s2/ 1386px (~75 kB),
+  // giống bảng chi tiết trong app.js. s2/ trùng s/ (Tamyn, nguồn chỉ 960px) thì không cần srcset.
+  const banSet = has('s2', h) && has('s', h) && fs.statSync(path.join(ROOT, 's', skey(h) + '.webp')).size !== fs.statSync(path.join(ROOT, 's2', skey(h) + '.webp')).size
+    ? ` srcset="/s/${skey(h)}.webp 960w, /s2/${skey(h)}.webp 1386w" sizes="(max-width:760px) 100vw, 760px"` : '';
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Bảng Tier Liên Quân', item: SITE + '/' },
     { '@type': 'ListItem', position: 2, name: `${h.name} ${L}`, item: SITE + url(h) }] };
@@ -235,7 +239,7 @@ ${CSP}
 <body>
 <header><a class="home" href="/">Tier · Liên Quân</a></header>
 <main>
-${ban ? `<div class="ban"><img src="${ban}" alt="${esc(h.name)}" width="1386" height="852"></div>` : ''}
+${ban ? `<div class="ban"><img src="${ban}"${banSet} alt="${esc(h.name)}" width="1386" height="852"></div>` : ''}
 <p class="over">${esc(L)}${h.sec ? ' · đường phụ' : ''} · ${esc(CLASSES[h.cls] || '')} · ${esc(season)}</p>
 <h1>${esc(h.name)} <span>tier ${h.tier}</span></h1>
 <p class="lead">${esc(h.name)} đi ${esc(L)} đang ở <b>tier ${h.tier} (${TNAME[h.tier]})</b>, hạng ${h.rank}/${h.laneN} trong đường ${esc(L)}, điểm tổng hợp ${dc(h.score.toFixed(2))}/5.${h.move ? ` ${h.move === 'up' ? 'Lên' : 'Xuống'} bậc từ tier ${h.prev} (so với ngày ${PREV_DATE}).` : ''}${h.floor === 'manual' ? ` Tier ${h.tier} do người biên tập <a href="/phuong-phap/#chinh-tay">chỉnh tay</a>, không theo điểm tổng.` : h.floor ? ` Tier được nâng theo sàn số liệu ĐTDV (xem <a href="/phuong-phap/">Phương pháp</a>).` : ''} Cập nhật ${upd}, bản ${PATCH}.</p>

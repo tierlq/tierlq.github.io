@@ -314,3 +314,33 @@ Như 29/11 (trong mức dao động). Thay đổi tuần qua (nút lên đầu t
 - Thêm vào measure.js một số CLS "đếm cả hadRecentInput" cho điện thoại, và đo cả `/doan-tuong/` mỗi tuần.
 - Trang con (trang tướng, trang đường) chưa đo CLS điện thoại theo cách mới — kiểm một lượt.
 - CSS nội tuyến không dùng ở trang chủ và `icon-192.png` lazy: vẫn để dành.
+
+## 2026-12-13 — việc định kỳ Chủ nhật
+Đo bằng `tools/perf` (measure.js, trung vị 5 lần, bản 42d2b63). Không tính Google Fonts và Google Analytics (môi trường đo không vào được).
+
+Trang chủ (không đổi tuần này):
+| | Điện thoại (390px, CPU chậm 4×, 4G chậm) | Máy tính (1440px) |
+|---|---|---|
+| LCP / CLS | 440 ms / 0 | 96 ms / 0,009 |
+| TBT | 106 ms | 0 ms |
+| Bảng tier có thẻ | 1132 ms | 319 ms |
+| Mở bảng chi tiết (measure.js) | 193 ms | 158 ms |
+| Tải tới lúc bảng hiện | 99 kB / 5 | 311 kB / 55 |
+| Tổng sau 3 giây | 195 kB / 25 | 635 kB / 58 |
+Như 06/12 (trong mức dao động).
+
+Rà trang con (ý tưởng 06/12), CLS đếm cả shift có `hadRecentInput` (trung vị 3 lần, điện thoại chậm / máy tính):
+trang chủ, `/tuong/zata-mid/`, `/duong/rung/`, `/phuong-phap/`, `/ban-cap-nhat/`, `/trang-bi/`, `/bai-viet/can-bang-30-10-2026/`, `/doan-tuong/` đều CLS 0 (trang chủ máy tính 0,009 như cũ).
+LCP điện thoại các trang con 580–716 ms, riêng trang tướng 904 ms: phần tử LCP là ảnh bìa `.ban`, luôn là `s2/` 1386px (~75 kB) ở mọi màn hình dù khung rộng tối đa 760px.
+
+Đã làm: ảnh bìa trang tướng (181 trang, do `build.js` sinh) có `srcset="/s/<key>.webp 960w, /s2/<key>.webp 1386w" sizes="(max-width:760px) 100vw, 760px"` — đúng mẫu của ảnh bìa trong bảng chi tiết (`app.js`).
+`src` vẫn là `s2/`. Tamyn (s2 trùng s) không có srcset. Trình duyệt chọn: máy tính 1×, điện thoại 2× → `s/`; điện thoại ≥2,5× (đa số máy Android/iPhone mới) → `s2/` như cũ.
+- A/B xen kẽ (3 trang tướng × 4 lượt, máy chủ gzip, cũ → mới): điện thoại 3× LCP 948 → 952 ms, 86 → 86 kB (không đổi, vẫn s2);
+  điện thoại 2× LCP 956 → 688 ms, 86 → 34 kB; máy tính 1× LCP 72 → 60 ms, 86 → 34 kB.
+- Đã thử thêm `fetchpriority="high"` cho ảnh bìa: không đổi LCP ở điện thoại 3× (ảnh vốn đã được phát hiện sớm, môi trường đo không có gtag.js tranh băng thông) → bỏ, không giữ thay đổi chưa đo được lợi.
+- Ảnh chụp trước/sau 2 trang tướng ở 1440/1×, 390/2×, 390/3×, sáng/tối: 3× trùng từng điểm ảnh; 1×/2× khác 72–126 điểm ảnh (> 24 mức) trên ~1,3 triệu, nhìn không ra.
+- Kiểm tra: all.sh TẤT CẢ ĐẠT (181/181 bảng chi tiết ở 1440/390, 5 slide, Đoán tướng 3 chế độ). Không sửa JS chạy trên web nên không đổi `?v=`; không thay ảnh nên không tăng `V` của sw.js.
+Ý tưởng để lần sau:
+- Trang tướng điện thoại 3× LCP ~950 ms chủ yếu là tải 75 kB `s2/`. Có thể cân nhắc bản trung gian ~1170px chất lượng cao hơn s/ (cần chủ web đồng ý vì là ảnh mới; phải so ảnh kỹ) — chưa làm.
+- Đo trang tướng mỗi tuần cùng với trang chủ và `/doan-tuong/`.
+- CSS nội tuyến không dùng ở trang chủ và `icon-192.png` lazy: vẫn để dành.
