@@ -595,16 +595,18 @@ const TIERS=["S","A","B","C","D"];
 const TNAME={S:"Rất mạnh",A:"Mạnh",B:"Ổn",C:"Tình huống",D:"Yếu"};
 const GROUPS={S:["Đỉnh meta","nên cấm hoặc chọn sớm"],A:["Meta","lựa chọn an toàn khi leo rank"],C:["Ngoài meta","cần đội hình phù hợp"],D:["Ít được dùng","đang yếu ở bản hiện tại"]};
 const TR={up:["+ Tăng","up","Được tăng sức mạnh"],down:["− Giảm","down","Bị giảm sức mạnh"],mix:["± Chỉnh","mix","Điều chỉnh"],new:["Mới","new","Tướng mới / làm lại"]};
-// Bản cập nhật gần nhất: Điều chỉnh giữa mùa Vết Nứt Thời Không 26/11/2026 (lienquan.garena.vn, đăng 25/11)
+// Bản cập nhật gần nhất: Điều chỉnh giữa mùa Vết Nứt Thời Không 10/12/2026 (lienquan.garena.vn, đăng 09/12)
 // key: [xu hướng, ghi chú, true nếu phần báo VN đã chỉnh theo bản này]; key có thể kèm đường (flowborn-ad)
-const PATCH="26/11";
+const PATCH="10/12";
 const P={
- rouie:["up","Tăng sức mạnh: chiêu 3 thêm lá chắn cho đồng đội trong phạm vi, chặn 300 (+150/cấp, +0,45 SMPT) sát thương, kéo dài 8s."],
- valhein:["mix","Điều chỉnh cơ chế nội tại: dấu ấn giảm dần từng tầng cộng dồn, cứ 1s mất một tầng (Garena không ghi số khác)."],
- yena:["up","Tăng sức mạnh: lá chắn gốc của nội tại thành 280 (+140/cấp tướng, +1,8 công vật lý), trước là 200 (+100/cấp tướng, +1,4); chiêu 2 dạng Viên đao sát thương gốc thành 140 (+28/cấp, +0,75 công vật lý), trước là 130 (+20/cấp, +0,68); dạng Song loan đao hồi chiêu thành 12s (−0,4s/cấp), trước là 12s."],
- ignis:["up","Tăng sức mạnh: hồi máu gốc của nội tại thành 95 (+7/cấp tướng, +0,15 SMPT), trước là 90 (+6/cấp tướng, +0,14); sát thương gốc chiêu 1 thành 425 (+85/cấp, +0,7 SMPT), trước là 425 (+50/cấp, +0,6)."],
- aoi:["up","Tăng sức mạnh: sát thương thêm của nội tại thành 90 (+10/cấp tướng, +0,5 công vật lý cộng thêm), trước là 60 (+10/cấp tướng, +0,45)."],
- preyta:["down","Giảm sức mạnh: sát thương nổ dấu ấn của nội tại còn 180 (+13/cấp tướng, +0,3 SMPT), trước là 210 (+15/cấp tướng, +0,4); sát thương kéo dài của dấu ấn còn 12 (+1/cấp tướng, +0,025 SMPT), trước là 16 (+1/cấp tướng, +0,03)."]
+ yan:["mix","Điều chỉnh: chiêu 1 sát thương gốc còn 275 (+55/cấp, +1,0 công vật lý), trước là 300 (+60/cấp, +1,15), đòn đánh cường hóa còn 200 (+40/cấp, +0,4), trước là 250 (+50/cấp, +0,5); chiêu 2 có thể xuyên một số tường mỏng; chiêu cuối giảm hồi chiêu giai đoạn 2, lướt xa hơn, thêm 100 (+50/cấp) tốc chạy giảm dần trong 1s, bỏ hất tung ở giai đoạn 2; Thánh quang bút chỉnh cả 3 cấp."],
+ lubo:["up","Tăng sức mạnh: hồi chiêu chiêu 1 thành 10s (−0,4s/cấp), trước là 11s (−0,6s/cấp); chiêu cuối hồi chiêu 40s (−5s/cấp), trước là 42s (−6s/cấp), hồi máu 150 (+75/cấp, +0,45 công vật lý), trước là 130 (+65/cấp, +0,35)."],
+ skud:["up","Tăng sức mạnh: chiêu 2 sát thương gốc 210 (+42/cấp, +1,0 công vật lý, +7,5% máu tối đa), trước là 200 (+40/cấp, +1,0, +7%); tăng tốc bản thân thành 20% (+4%/cấp) trong 5s, giảm dần sau 3s, trước là tăng dần lên 40% sau 3s rồi giảm."],
+ mganga:["mix","Điều chỉnh: sát thương liên tục của nội tại thành 28 (+2/cấp, +0,05 SMPT), trước là 27 (+1/cấp, +0,06)."],
+ baldum:["up","Tăng sức mạnh: chiêu 1 đánh được địch xuyên tường; chiêu 2 sát thương 60 (+12/cấp, +0,45 công vật lý, +0,15 giáp), trước là 50 (+10/cấp, +0,4, +0,15 giáp)."],
+ butterfly:["down","Giảm sức mạnh: chiêu 2 còn 15 (+3/cấp, +0,15 công vật lý) sát thương phép, trước là 20 (+4/cấp, +0,3); chiêu cuối sát thương gốc còn 320 (+160/cấp, +1,05 công vật lý), trước là 350 (+175/cấp, +1,15)."],
+ trieuvan:["down","Giảm sức mạnh: sát thương chuẩn của chiêu cuối còn 2,5% máu tối đa, trước là 3%; sửa lỗi combo chiêu cuối."],
+ nakroth:["down","Giảm sức mạnh: chiêu cuối sát thương gốc còn 200 (+50/cấp, +0,85 công vật lý cộng thêm), trước là 220 (+50/cấp, +1,0)."]
 };
 // đường|lớp|tier: danh sách
 const RAW=[

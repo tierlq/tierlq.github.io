@@ -1,5 +1,53 @@
 [
  {
+  "date": "10/12",
+  "year": 2026,
+  "title": "Điều chỉnh giữa mùa Vết Nứt Thời Không",
+  "url": "https://lienquan.garena.vn/dieu-chinh-giua-mua-pb-vet-nut-thoi-khong-10-12-2026/",
+  "changes": [
+   {
+    "id": "yan-top",
+    "trend": "mix",
+    "note": "Điều chỉnh: chiêu 1 sát thương gốc còn 275 (+55/cấp, +1,0 công vật lý), trước là 300 (+60/cấp, +1,15), đòn đánh cường hóa còn 200 (+40/cấp, +0,4), trước là 250 (+50/cấp, +0,5); chiêu 2 có thể xuyên một số tường mỏng; chiêu cuối giảm hồi chiêu giai đoạn 2, lướt xa hơn, thêm 100 (+50/cấp) tốc chạy giảm dần trong 1s, bỏ hất tung ở giai đoạn 2; Thánh quang bút chỉnh cả 3 cấp."
+   },
+   {
+    "id": "lubo-top",
+    "trend": "up",
+    "note": "Tăng sức mạnh: hồi chiêu chiêu 1 thành 10s (−0,4s/cấp), trước là 11s (−0,6s/cấp); chiêu cuối hồi chiêu 40s (−5s/cấp), trước là 42s (−6s/cấp), hồi máu 150 (+75/cấp, +0,45 công vật lý), trước là 130 (+65/cấp, +0,35)."
+   },
+   {
+    "id": "skud-top",
+    "trend": "up",
+    "note": "Tăng sức mạnh: chiêu 2 sát thương gốc 210 (+42/cấp, +1,0 công vật lý, +7,5% máu tối đa), trước là 200 (+40/cấp, +1,0, +7%); tăng tốc bản thân thành 20% (+4%/cấp) trong 5s, giảm dần sau 3s, trước là tăng dần lên 40% sau 3s rồi giảm."
+   },
+   {
+    "id": "mganga-mid",
+    "trend": "mix",
+    "note": "Điều chỉnh: sát thương liên tục của nội tại thành 28 (+2/cấp, +0,05 SMPT), trước là 27 (+1/cấp, +0,06)."
+   },
+   {
+    "id": "baldum-sp",
+    "trend": "up",
+    "note": "Tăng sức mạnh: chiêu 1 đánh được địch xuyên tường; chiêu 2 sát thương 60 (+12/cấp, +0,45 công vật lý, +0,15 giáp), trước là 50 (+10/cấp, +0,4, +0,15 giáp)."
+   },
+   {
+    "id": "butterfly-jg",
+    "trend": "down",
+    "note": "Giảm sức mạnh: chiêu 2 còn 15 (+3/cấp, +0,15 công vật lý) sát thương phép, trước là 20 (+4/cấp, +0,3); chiêu cuối sát thương gốc còn 320 (+160/cấp, +1,05 công vật lý), trước là 350 (+175/cấp, +1,15)."
+   },
+   {
+    "id": "trieuvan-top",
+    "trend": "down",
+    "note": "Giảm sức mạnh: sát thương chuẩn của chiêu cuối còn 2,5% máu tối đa, trước là 3%; sửa lỗi combo chiêu cuối."
+   },
+   {
+    "id": "nakroth-jg",
+    "trend": "down",
+    "note": "Giảm sức mạnh: chiêu cuối sát thương gốc còn 200 (+50/cấp, +0,85 công vật lý cộng thêm), trước là 220 (+50/cấp, +1,0)."
+   }
+  ]
+ },
+ {
   "date": "26/11",
   "year": 2026,
   "title": "Điều chỉnh giữa mùa Vết Nứt Thời Không",
