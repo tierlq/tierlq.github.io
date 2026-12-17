@@ -380,3 +380,8 @@ Chụp menu ở 390/360 (tối, sáng), 820 (máy tính bảng), 1440 (tối, s�
 - Kiểm tra: `tools/check/all.sh` TẤT CẢ ĐẠT (1440/390: 5 slide, 181/45 thẻ, mở 181/181 bảng chi tiết, Đoán tướng 3 chế độ). Chạy lại lượt rà ở iPhone SE, 320px, 360px sau khi sửa: sạch.
 - Đã xem rồi để lại: xoay ngang (≥720px) không có nút Lọc trên thanh dính — bộ lọc nằm ngay trên bảng như máy tính, đúng thiết kế; thanh dính trượt theo đáy bảng khi cuộn từ dưới lên tới mục Nổi bật (sticky hết phạm vi, không phải lỗi); nút "ĐTDV (giải) | Game rank" đo hộp chỉ 14px nhưng đã có `::before` nới vùng chạm (21/11); "Cách đọc bảng" cao 36px (link chữ, cố ý); không còn nút Menu khi cuộn qua khỏi bảng tier (chờ chủ web).
 - Cần chủ web thử máy thật: nút "Xem bảng tier" trên điện thoại nhỏ; Zalo, Messenger, app TikTok (trình duyệt trong app); Chrome Android còn màn trắng/xanh không.
+
+## 2026-12-17 (chủ web: "nghĩ ra icon và đổi icon web cho chuẩn")
+- Thay icon chữ S mảnh bằng khiên vàng #d9b56c có 3 vạch đen ngắn dần (bậc tier S, A, B), nền đen, đúng tông Bugatti của web. Khiên đặc để nhận ra ở 16 px; bản 16/32 px dùng vạch mảnh đặt trên toạ độ chẵn cho nét sắc, bản lớn vạch dày hơn.
+- Đủ bộ chuẩn: `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png` 180 nền đặc, `icon-192/512.png` (any), `icon-maskable-192/512.png` (khiên nằm trong vùng an toàn 80%). Sinh bằng `tools/icon/make.py`.
+- Thẻ icon thêm `?v=2` ở mọi trang vì `sw.js` lưu ảnh mãi theo địa chỉ; chạy lại `build.js`, chỉ khác dòng icon. `tools/check/links.js` sạch. Không chạy được Playwright lần này (máy làm việc không tải được Chromium), nên chưa chụp lại trang.
