@@ -385,3 +385,8 @@ Chụp menu ở 390/360 (tối, sáng), 820 (máy tính bảng), 1440 (tối, s�
 - Thay icon chữ S mảnh bằng khiên vàng #d9b56c có 3 vạch đen ngắn dần (bậc tier S, A, B), nền đen, đúng tông Bugatti của web. Khiên đặc để nhận ra ở 16 px; bản 16/32 px dùng vạch mảnh đặt trên toạ độ chẵn cho nét sắc, bản lớn vạch dày hơn.
 - Đủ bộ chuẩn: `favicon.ico` (16/32/48), `favicon.svg`, `apple-touch-icon.png` 180 nền đặc, `icon-192/512.png` (any), `icon-maskable-192/512.png` (khiên nằm trong vùng an toàn 80%). Sinh bằng `tools/icon/make.py`.
 - Thẻ icon thêm `?v=2` ở mọi trang vì `sw.js` lưu ảnh mãi theo địa chỉ; chạy lại `build.js`, chỉ khác dòng icon. `tools/check/links.js` sạch. Không chạy được Playwright lần này (máy làm việc không tải được Chromium), nên chưa chụp lại trang.
+
+## 2026-12-17 (lần 2: chủ web chê khiên vàng "hơi kỳ, không bắt mắt, khó nhớ")
+- Làm lại theo các hướng dẫn favicon (Creative Bloq, Webflow): một khối duy nhất, chữ cái hoặc biểu tượng gắn với thương hiệu, màu ít nhưng tương phản mạnh, đọc được ở 16 px, thử trên tab sáng và tối.
+- Icon mới: chữ S đen rất đậm trên ô vàng sáng chuyển màu, như huy hiệu tier S mà người chơi nhìn là hiểu. Ô vàng tự nổi trên tab đen lẫn trắng (bản cũ nền đen chìm vào tab tối). `?v=3` cho mọi thẻ icon.
+- Ý tưởng để lần sau: nếu có logo chính thức cho kênh TikTok, dùng chung hình để người xem nhận ra ở cả hai nơi.

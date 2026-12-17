@@ -1,4 +1,6 @@
-"""Sinh bộ icon web từ một hình khiên vàng có 3 vạch bậc tier (S, A, B).
+"""Sinh bộ icon web: chữ S đậm màu đen trên ô vàng (huy hiệu "tier S"), một khối, tương phản mạnh,
+nổi trên cả tab sáng và tab tối, nhận ra ở 16 px.
+Chữ S là nét của font Inter Display Black (giấy phép SIL OFL 1.1), đã đổi thành đường vẽ nên không cần font khi xem.
 Chạy: pip install resvg-py pillow; python3 tools/icon/make.py (từ gốc repo).
 Tạo: favicon.svg, favicon.ico (16/32/48), apple-touch-icon.png (180),
 icon-192.png, icon-512.png (purpose any), icon-maskable-192.png, icon-maskable-512.png.
@@ -7,32 +9,35 @@ icon-192.png, icon-512.png (purpose any), icon-maskable-192.png, icon-maskable-5
 import io, resvg_py
 from PIL import Image
 
-GOLD, BG = "#d9b56c", "#000"
-SHIELD = "M16 2.5 L27 6 V15 C27 21.5 22.5 26 16 29.5 C9.5 26 5 21.5 5 15 V6 Z"
+TOP, BOTTOM, INK = "#ffd978", "#e0a93a", "#000"
+S_PATH = "M704 24C1108 24 1339 -154 1339 -466C1339 -704 1194 -836 852 -899L732 -921C577 -949 510 -987 510 -1058C510 -1133 592 -1186 709 -1186C833 -1186 916 -1122 926 -1018H1308C1298 -1330 1073 -1514 701 -1514C339 -1514 92 -1321 92 -1038C92 -817 248 -664 536 -609L684 -581C852 -549 928 -507 928 -435C928 -357 840 -304 709 -304C558 -304 463 -375 457 -496H64C64 -161 291 24 704 24Z"
+S_BOX = (64, -1514, 1339, 24)  # khung chữ S theo đơn vị font
 
-def svg(bars, scale=1.0, rx=7, full=False):
-    """Lưới 32. bars = (y đầu, khoảng cách, cao, [dài 3 vạch]); full = nền đặc kín ô (iOS, maskable)."""
-    y0, gap, h, ws = bars
-    rects = "".join(f'<rect x="10" y="{y0 + i * gap:g}" width="{w:g}" height="{h:g}" rx="{h / 2:g}" fill="{BG}"/>' for i, w in enumerate(ws))
-    t = f' transform="translate(16 16) scale({scale:g}) translate(-16 -16)"' if scale != 1 else ""
-    bg = f'<rect width="32" height="32" fill="{BG}"/>' if full else f'<rect width="32" height="32" rx="{rx}" fill="{BG}"/>'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{bg}<g{t}><path d="{SHIELD}" fill="{GOLD}"/>{rects}</g></svg>'
-
-SMALL = (10, 6, 2, [12, 8, 4])   # vạch 2 đơn vị, toạ độ chẵn: nét sắc ở 16 px
-LARGE = (10, 5, 3, [12, 8, 4])   # vạch dày hơn cho cỡ lớn
+def svg(box, rx=7, full=False):
+    """Lưới 32. box = (x, y, rộng, cao) để đặt chữ S; full = nền kín ô (iOS và maskable tự bo góc)."""
+    x0, y0, x1, y1 = S_BOX
+    bx, by, bw, bh = box
+    k = min(bw / (x1 - x0), bh / (y1 - y0))
+    tx = bx + (bw - (x1 - x0) * k) / 2 - x0 * k
+    ty = by + (bh - (y1 - y0) * k) / 2 - y0 * k
+    grad = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{TOP}"/>'
+            f'<stop offset="1" stop-color="{BOTTOM}"/></linearGradient></defs>')
+    bg = f'<rect width="32" height="32" fill="url(#g)"/>' if full else f'<rect width="32" height="32" rx="{rx}" fill="url(#g)"/>'
+    s = f'<path transform="translate({tx:.3f} {ty:.3f}) scale({k:.5f})" d="{S_PATH}" fill="{INK}"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">{grad}{bg}{s}</svg>'
 
 def png(s, z):
     return Image.open(io.BytesIO(bytes(resvg_py.svg_to_bytes(svg_string=s, width=z, height=z)))).convert("RGBA")
 
 def main():
-    fav = svg(SMALL)
-    open("favicon.svg", "w").write(fav + "\n")
-    png(svg(LARGE), 48).save("favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
-                             append_images=[png(fav, 16), png(fav, 32)])
-    png(svg(LARGE, .8, full=True), 180).convert("RGB").save("apple-touch-icon.png", optimize=True)
+    tab = svg((7, 4, 18, 24))                 # tab trình duyệt: chữ lớn hết cỡ
+    open("favicon.svg", "w").write(tab + "\n")
+    png(tab, 48).save("favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)],
+                      append_images=[png(tab, 16), png(tab, 32)])
+    png(svg((9, 6.5, 14, 19), full=True), 180).convert("RGB").save("apple-touch-icon.png", optimize=True)
     for z in (192, 512):
-        png(svg(LARGE, .88, rx=6), z).save(f"icon-{z}.png", optimize=True)
-        png(svg(LARGE, .74, full=True), z).convert("RGB").save(f"icon-maskable-{z}.png", optimize=True)
+        png(svg((8, 5.5, 16, 21), rx=7), z).save(f"icon-{z}.png", optimize=True)
+        png(svg((10, 7.5, 12, 17), full=True), z).convert("RGB").save(f"icon-maskable-{z}.png", optimize=True)
 
 if __name__ == "__main__":
     main()
