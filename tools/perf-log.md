@@ -344,3 +344,44 @@ LCP điện thoại các trang con 580–716 ms, riêng trang tướng 904 ms: p
 - Trang tướng điện thoại 3× LCP ~950 ms chủ yếu là tải 75 kB `s2/`. Có thể cân nhắc bản trung gian ~1170px chất lượng cao hơn s/ (cần chủ web đồng ý vì là ảnh mới; phải so ảnh kỹ) — chưa làm.
 - Đo trang tướng mỗi tuần cùng với trang chủ và `/doan-tuong/`.
 - CSS nội tuyến không dùng ở trang chủ và `icon-192.png` lazy: vẫn để dành.
+
+## 2026-12-20 — việc định kỳ Chủ nhật
+Đo bằng `tools/perf` (measure.js, trung vị 5 lần, bản 95b3e9c). Không tính Google Fonts và Google Analytics (môi trường đo không vào được).
+
+Trang chủ (không đổi tuần này):
+| | Điện thoại (390px, CPU chậm 4×, 4G chậm) | Máy tính (1440px) |
+|---|---|---|
+| LCP / CLS | 460 ms / 0 | 120 ms / 0,009 |
+| TBT | 211 ms | 14 ms |
+| Bảng tier có thẻ | 1358 ms | 395 ms |
+| Mở bảng chi tiết (measure.js) | 266 ms | 208 ms |
+| Tải tới lúc bảng hiện | 112 kB / 8 | 314 kB / 55 |
+| Tổng sau 3 giây | 197 kB / 25 | 638 kB / 58 |
+Mọi số thời gian (cả máy tính) cao hơn 13/12 khoảng 5–100% dù mã trang chủ gần như không đổi (chỉ dữ liệu bản 10/12, game rank, icon): nhiều khả năng máy đo hôm nay chậm hơn, chưa kiểm bằng A/B với bản cũ.
+Tải +2–3 kB do `icon-192.png` mới (3 → 5 kB). 112 kB / 8 là do vài ảnh chân dung kịp xong trước mốc đo.
+
+Đã làm: `boot.js` ở mọi trang con (208 trang do `build.js` sinh) và `404.html` nạp bằng `defer`, như trang chủ.
+- Vì sao: xem thứ tự yêu cầu trên điện thoại giả lập, `page.css` chỉ bắt đầu tải ở ~395–420 ms, ngay sau khi `boot.js` xong (~385–404 ms), dù HTML đã về đủ ở ~170 ms.
+  `boot.js` là script chặn, và có thẻ CSP trong HTML nên trình duyệt không dò trước các tệp phía sau; CSS phải chờ thêm một vòng mạng.
+- Kết quả (A/B xen kẽ 8 cặp, cũ → mới, điện thoại chậm):
+  | Trang | FCP | LCP |
+  |---|---|---|
+  | `/tuong/zata-mid/` | 676 → 536 ms | 940 → 792 ms |
+  | `/tuong/airi-top/` | 656 → 508 ms | 996 → 828 ms |
+  | `/duong/rung/` | 644 → 484 ms | 644 → 484 ms |
+  | `/phuong-phap/` | 648 → 488 ms | 648 → 488 ms |
+  | `/trang-bi/` | 672 → 500 ms | 672 → 500 ms |
+  | `/doan-tuong/` | 800 → 604 ms | 800 → 604 ms |
+  | `/doan-tuong/hinh-anh/` | 756 → 592 ms | 2100 → 1924 ms |
+  Máy tính bằng hoặc sớm hơn tới ~25 ms. CLS 0, dung lượng như cũ. TBT dao động hai chiều; lượt 16 cặp: `/trang-bi/` 49 → 50 ms, `/duong/rung/` 16 → 36 ms (vẫn rất thấp).
+- `links.js` thêm điều kiện: mọi `<script src>` phải có `defer` hoặc `async` (thử trên bản cũ báo đúng 208 trang con và 404).
+- Kiểm tra: all.sh TẤT CẢ ĐẠT. Ảnh chụp trước/sau 9 trang ở 1440/390, sáng/tối: trang tướng, đường, phương pháp, trang bị, bài viết, 404 trùng từng điểm ảnh;
+  Đoán tướng có ảnh nền chọn ngẫu nhiên mỗi lượt, so các lượt cùng ảnh nền thì trùng hoàn toàn. Không lỗi JS/CSP, không 404; chống nhúng iframe vẫn ẩn trang và hiện link mở;
+  sự kiện `bam_phu_kien` vẫn ghi; `#tuong-zata-mid` mở bảng chi tiết; tải ảnh tier list ra tệp ở 1440 và 390. Không sửa tệp JS nào trong `assets/` nên không đổi `?v=`.
+Đã thử rồi bỏ (A/B 12 cặp):
+- `fetchPriority="low"` cho ảnh nền `/doan-tuong/hinh-anh/` để nhường băng thông cho ảnh đề: LCP 1924 → 1924 ms, không được gì.
+- `loading="lazy"` cho `icon-192.png` trang chủ: bớt 5 kB / 1 yêu cầu nhưng LCP và TBT chỉ nằm trong mức dao động, đổi lại icon có thể hiện trễ khi hộp cài đặt bật lên. Coi như đã đo xong, không cần để dành nữa.
+Ý tưởng để lần sau:
+- `/doan-tuong/hinh-anh/` điện thoại LCP ~1,9 giây khi gặp ảnh nặng (`s2/flowborn-*` 166 kB, `s2/veera` 160 kB). Khung phóng to nên cần ảnh nét; muốn nhẹ hơn phải nén lại ảnh, cần chủ web đồng ý.
+- Lần so ảnh trang Đoán tướng sau: ép cùng ảnh nền (hoặc ẩn `.dt-bg`) trước khi so.
+- CSS nội tuyến không dùng ở trang chủ: vẫn để dành.

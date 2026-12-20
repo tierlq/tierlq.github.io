@@ -53,7 +53,7 @@ const pageShell = ({ title, desc, path: pth, h1, over, body, og = 'website', ld 
 ${CSP0}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5WRPCM36GN"></script>
-<script src="/assets/boot.js"></script>
+<script defer src="/assets/boot.js"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${pth}">
@@ -226,7 +226,7 @@ for (const h of HEROES) {
 ${CSP}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-5WRPCM36GN"></script>
-<script src="/assets/boot.js"></script>
+<script defer src="/assets/boot.js"></script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${url(h)}">

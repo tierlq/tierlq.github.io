@@ -3,6 +3,7 @@
 //  - link nội bộ (href/src bắt đầu "/" hoặc tương đối) trỏ tới tệp có thật
 //  - neo "#id" trên trang đích có phần tử id đó (trang chủ: chỉ kiểm id có sẵn trong HTML, bỏ qua #tuong-… do app.js mở)
 //  - mỗi trang có <title>, meta description ≤160 ký tự, canonical đúng địa chỉ, đúng 1 thẻ h1
+//  - mọi <script src> có defer hoặc async
 //  - mọi URL trong sitemap.xml có tệp, và mọi trang (trừ 404, tệp xác minh) có trong sitemap
 // Chạy: node tools/check/links.js   (thoát mã 1 nếu có lỗi)
 const fs = require('fs'), path = require('path');
@@ -46,6 +47,8 @@ for (const f of pages) {
   }
   const h1 = (h.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) warn.push(`${me}: có ${h1} thẻ h1`);
+  // script của web phải có defer/async: thẻ CSP làm trình duyệt không dò trước được, script chặn sẽ giữ cả page.css lại (~190 ms trên 4G chậm)
+  for (const m of h.matchAll(/<script\b[^>]*\ssrc="[^"]*"[^>]*>/g)) if (!/\s(defer|async)\b/.test(m[0])) errs.push(`${me}: script chặn trang (thiếu defer) ${m[0]}`);
   // link và tài nguyên
   const body = h.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   for (const m of body.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
