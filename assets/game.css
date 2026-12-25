@@ -184,7 +184,7 @@ body.dtg{--bg:#05070c;--fg:#f3efe4;--muted:#b4b1a8;--line:rgba(231,207,154,.22);
 .dt-sw a[aria-current]{background:linear-gradient(180deg,#e9cf8f,#b48f45);color:#1a1405;font-weight:600}
 @media (max-width:420px){.dtg header .home{font-size:10.5px;letter-spacing:.14em;white-space:nowrap}.dtg header .home::before{margin-right:.4em}.dt-sw a{padding:0 11px;font-size:12.5px}}
 /* máy 320px: công tắc Bảng tier | Đoán tướng tràn 22px ra ngoài màn */
-@media (max-width:374px){.dtg header{padding-left:16px;padding-right:16px;gap:8px}.dtg header .home{font-size:10px;letter-spacing:.08em}.dt-sw a{padding:0 9px;font-size:12px}}
+@media (max-width:374px){.dtg header{padding-left:16px;padding-right:16px;gap:8px}.dtg header .home{font-size:10px;letter-spacing:.08em;padding:15px 0;margin:-15px 0}.dt-sw a{padding:0 9px;font-size:12px}}
 @media (max-width:319px){.dtg header{flex-wrap:wrap;justify-content:center;row-gap:10px}}   /* màn gập 280px: công tắc xuống hàng dưới */
 @media (hover:hover){.dt-sw a:not([aria-current]):hover{color:var(--fg)}}
 
