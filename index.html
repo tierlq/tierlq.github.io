@@ -598,6 +598,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .totop .tr{stroke:var(--line-2)}
 .totop .pr{stroke:var(--t-s);stroke-dasharray:125.7;stroke-dashoffset:125.7}
 .totop span{font-size:16px;line-height:1}
+/* máy tính 720–1560px: lề phải trang hẹp hơn nút lên đầu trang (52px + 32px), chừa chỗ để nút không che cuối dòng chữ */
+@media (min-width:720px) and (max-width:1560px){.cols>.box:last-child{padding-right:max(0px,calc(92px - max(20px,(100vw - 1320px)/2)))}}
 @media (prefers-reduced-motion:no-preference){
   /* Hero: chữ trôi lên, mờ dần, giãn chữ */
   /* Sân khấu: mở khung kiểu điện ảnh + thị sai */
