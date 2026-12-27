@@ -487,7 +487,11 @@
   // Chiêu thức cần skills.js: tải một lần (cùng số ?v= với game.js); không tải được thì bỏ chế độ này
   function start() {
     if (typeof SKILLS === "undefined") { MODES = MODES.filter(([m]) => m !== "chieu"); if (mode === "chieu") mode = "co"; }
-    makeTabs(); setBg(); syncUrl(); render();
+    makeTabs(); syncUrl(); render();
+    // nền tải sau khi trang tải xong (ảnh đề Hình ảnh, ảnh chiêu đã về): trên mạng chậm ảnh nền không tranh băng thông với ảnh đề.
+    // Nền vốn hiện mờ dần 1,6 giây nên trễ thêm không thấy khác; chờ tối đa 3 giây phòng ảnh ngoài (Garena) treo
+    const bg0 = () => { if (!bgA[bgOn].getAttribute("src") && !bgA[1 - bgOn].getAttribute("src")) setBg(); };
+    if (document.readyState === "complete") bg0(); else { addEventListener("load", bg0, { once: true }); setTimeout(bg0, 3000); }
   }
   if (typeof SKILLS === "undefined") {
     const s = document.createElement("script"); s.src = "/assets/skills.js" + (V ? "?v=" + V : ""); s.onload = start; s.onerror = start; document.head.append(s);

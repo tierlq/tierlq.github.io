@@ -385,3 +385,33 @@ Tải +2–3 kB do `icon-192.png` mới (3 → 5 kB). 112 kB / 8 là do vài ả
 - `/doan-tuong/hinh-anh/` điện thoại LCP ~1,9 giây khi gặp ảnh nặng (`s2/flowborn-*` 166 kB, `s2/veera` 160 kB). Khung phóng to nên cần ảnh nét; muốn nhẹ hơn phải nén lại ảnh, cần chủ web đồng ý.
 - Lần so ảnh trang Đoán tướng sau: ép cùng ảnh nền (hoặc ẩn `.dt-bg`) trước khi so.
 - CSS nội tuyến không dùng ở trang chủ: vẫn để dành.
+
+## 2026-12-27 — việc định kỳ Chủ nhật
+Đo bằng `tools/perf` (measure.js, trung vị 5 lần, bản d97a6de). Không tính Google Fonts, Google Analytics và ảnh chiêu Garena (môi trường đo không vào được).
+
+Trang chủ (không đổi tuần này):
+| | Điện thoại (390px, CPU chậm 4×, 4G chậm) | Máy tính (1440px) |
+|---|---|---|
+| LCP / CLS | 412 ms / 0 | 92 ms / 0,009 |
+| TBT | 109 ms | 0 ms |
+| Bảng tier có thẻ | 1137 ms | 305 ms |
+| Mở bảng chi tiết (measure.js) | 184 ms | 161 ms |
+| Tải tới lúc bảng hiện | 102 kB / 5 | 314 kB / 55 |
+| Tổng sau 3 giây | 197 kB / 25 | 638 kB / 58 |
+Về lại mức 13/12 (số cao hơn của 20/12 đúng là do máy đo hôm đó chậm).
+Độ mượt khi cuộn (mới đo, cuộn đều hết trang trong 6 giây sau khi trang tải xong, đếm khung > 25 ms, 4 lượt): điện thoại 0 khung rớt / ~361, không long task;
+máy tính 4–7 khung 33 ms / ~356 (ở đầu trang ~650–800 px và ~7.300 px), không khung > 50 ms trừ 1 lượt 67 ms. Môi trường đo vẽ bằng CPU (không GPU) nên số máy tính là cận trên.
+Trang con (trung vị 3 lần, điện thoại chậm): `/tuong/zata-mid/` LCP 784 ms, `/duong/rung/` 448, `/phuong-phap/` 448, `/trang-bi/` 504, `/doan-tuong/` 576, `/doan-tuong/hinh-anh/` 1556; CLS 0 tất cả.
+
+Đã làm: trang Đoán tướng (`assets/game.js`, hàm `start`) đặt ảnh nền lần đầu SAU sự kiện `load` của trang (dự phòng tối đa 3 giây nếu ảnh ngoài treo), thay vì cùng lúc vẽ trò chơi.
+- Vì sao: ở `/doan-tuong/hinh-anh/` ảnh đề (`s2/`, 79 kB hôm nay) và ảnh nền (`s/`, ~25 kB) được xin cùng một lúc (~1,0 s) nên chia nhau băng thông 4G chậm. Ảnh nền vốn hiện mờ dần 1,6 giây ở độ trong 0,42 nên đến trễ hơn không ai thấy.
+  (20/12 thử `fetchPriority="low"` cho ảnh nền không được gì vì các tệp đi trên kết nối riêng; chờ hẳn mới có tác dụng.)
+- A/B xen kẽ 4 vòng × 3 lần (cũ cổng 8771 → mới 8770), điện thoại chậm: `/doan-tuong/hinh-anh/` LCP 1556–1596 → 1408–1412 ms (−150 ms);
+  `/doan-tuong/` (Cổ điển) 580–600 → 576–592 ms (không đổi, phần tử LCP là chữ); máy tính như cũ. FCP, CLS 0, TBT, dung lượng như cũ.
+- Ảnh chụp trước/sau 3 trang Đoán tướng ở 1440/390, sáng/tối, chờ 5 giây: ẩn `.dt-bg` thì trùng từng điểm ảnh; ảnh nền vẫn hiện đủ (độ trong 0,42, ảnh 960px) ở cả 12 trường hợp.
+  (Ảnh nền khác nhau giữa các lần mở là bình thường: danh sách loại trừ có đáp án Chơi liên tục, mà đề Chơi liên tục ngẫu nhiên theo từng trình duyệt.) Không lỗi JS/CSP, không 404.
+- Kiểm tra: all.sh TẤT CẢ ĐẠT (181/181 bảng chi tiết ở 1440/390, 5 slide, Đoán tướng 3 chế độ + Chơi liên tục, smoke.js vẫn kiểm nền khác đáp án). Đổi `?v=` 202612260600 → 202612271000 (game.js dùng chung số với app.js), chạy lại build.js.
+Ý tưởng để lần sau:
+- Trang chủ: lần bố cục đầu trên điện thoại ~66 ms (CPU chậm), phần lớn là mục dưới màn hình; content-visibility trên điện thoại đã cố ý tắt (uiux-log) — không bật lại.
+- Thêm đo độ mượt khi cuộn vào measure.js để so tuần sau (script tạm tuần này: rAF + scrollTo đều 6 giây).
+- `/doan-tuong/hinh-anh/` vẫn ~1,4 s vì ảnh đề `s2/` 80–166 kB; nhẹ hơn nữa phải nén lại ảnh (cần chủ web đồng ý).
