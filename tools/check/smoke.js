@@ -157,12 +157,12 @@ const errs = [], log = (...a) => console.log(...a);
     if (rk.n < minRows) bad(`Số liệu Game rank chỉ có ${rk.n} dòng`);
     if (rk.hasN) bad('Số liệu Game rank vẫn còn cột Trận');
     if (!rk.hasGt || rk.gtN < minRows) bad(`Số liệu Game rank thiếu cột Garena (${rk.gtN} ô)`);
-    if (rk.tam && rk.tam !== 'T3') bad(`Tamyn bậc Garena hiện "${rk.tam}", cần T3`);
+    if (rk.tam && !/^T3\s*\*$/.test(rk.tam)) bad(`Tamyn bậc Garena hiện "${rk.tam}", cần T3 kèm dấu * (bảng 27/12 giữ số Tamyn ngày 13/12)`);
     if (!/Garena/.test(rk.cap) || !/vào điểm tier/.test(rk.cap)) bad('Số liệu Game rank thiếu dòng ghi nguồn');
-    if (rk.nak && !/^48,9/.test(rk.nak)) bad(`Nakroth Game rank hiện "${rk.nak}", cần 48,9`);
-    // Flowborn có hai dạng với số khác nhau: xạ thủ (Rồng) 52,39 / pháp sư (Giữa) 52,97 (bảng 13/12)
+    if (rk.nak && !/^49,6/.test(rk.nak)) bad(`Nakroth Game rank hiện "${rk.nak}", cần 49,6`);
+    // Flowborn có hai dạng với số khác nhau: xạ thủ (Rồng) 52,14 / pháp sư (Giữa) 52,54 (bảng 27/12)
     const fb = await p.evaluate(() => { const a = rankOf(HEROES.find(h => h.id === 'flowborn-ad')), m = rankOf(HEROES.find(h => h.id === 'flowborn-mid')); return [a && a[0], m && m[0]]; });
-    if (fb[0] !== 52.39 || fb[1] !== 52.97) bad(`Flowborn Game rank sai: Rồng ${fb[0]}, Giữa ${fb[1]} (cần 52,39 và 52,97)`);
+    if (fb[0] !== 52.14 || fb[1] !== 52.54) bad(`Flowborn Game rank sai: Rồng ${fb[0]}, Giữa ${fb[1]} (cần 52,14 và 52,54)`);
     if (rk.pressed !== 'true') bad('nút Game rank không ở trạng thái bấm');
     if (rk.ov) bad('Số liệu Game rank tràn ngang');
     // nút chọn nguồn ĐTDV / Game rank đủ cao để chạm (≥40px); tên cột Game rank không dính nhau ở mọi cách sắp

@@ -1,139 +1,139 @@
 # Tỉ lệ thắng / chọn / cấm game rank, lấy từ GAME Liên Quân Mobile của Garena.
 # Nguồn: trong game → Cẩm nang → Bảng Phân Bậc Tướng, bộ lọc "Đấu hạng (Tất cả)", sắp theo "Tỷ lệ thắng" giảm dần.
-# Ghi ngày 13/12/2026 từ video quay màn hình điện thoại của chủ web (45 giây, 2520×1080), đủ 130 dòng từ dòng đầu bảng (Triệu Vân) tới dòng cuối (Superman).
-# Tổng 130 dòng = 129 tướng (Flowborn xạ thủ và pháp sư là hai dòng), đủ như các lần 11/11, 19/11, 04/12; không cần ảnh chụp bổ sung.
+# Ghi ngày 27/12/2026 từ video quay màn hình điện thoại của chủ web (41 giây, 2520×1080): 129 dòng từ Omega tới dòng cuối (Superman). Video bắt đầu dưới dòng đầu bảng nên thiếu Tamyn.
+# Tổng 130 dòng = 129 tướng (Flowborn xạ thủ và pháp sư là hai dòng), trong đó Tamyn giữ số ngày 13/12/2026 (dòng 8 cột ở cuối).
 # Màn hình KHÔNG ghi số trận và ngày cập nhật của bảng. Cột "Garena" là bậc T0 (mạnh nhất) đến T4 do Garena xếp.
-# Số giữ nguyên dạng trong game (dấu phẩy thập phân). Đã kiểm: thắng giảm dần đúng thứ tự; mọi dòng khớp một tướng của web; 8 dòng chênh nhiều so với bảng 04/12 (thắng >1 điểm, chọn >3, cấm >5 hoặc đổi bậc) đọc lại ở một khung hình khác độ phân giải đầy đủ, khớp từng chữ số.
-# Dòng 8 cột (thêm ngày dd/mm/yyyy ở cột 8, đặt cuối file) = tướng không có trong bảng lần ghi này, giữ số lần đọc trước kèm ngày đó; hiện chưa dùng dòng nào.
+# Số giữ nguyên dạng trong game (dấu phẩy thập phân). Đã kiểm: thắng giảm dần đúng thứ tự; mọi dòng khớp một tướng của web; 26 dòng chênh nhiều so với bảng 13/12 (thắng >1 điểm, chọn >3, cấm >5 hoặc đổi bậc), 25 dòng đọc lại ở khung hình khác khớp từng chữ số, riêng Capheny chỉ có một khung rõ.
+# Dòng 8 cột (thêm ngày dd/mm/yyyy ở cột 8, đặt cuối file) = tướng không có trong bảng lần ghi này, giữ số lần đọc trước kèm ngày đó; hiện dùng cho Tamyn.
 # Định dạng: khoá|tên|vai trò|Garena|thắng %|chọn %|cấm %    (khoá = tên bỏ dấu a–z; Flowborn xạ thủ = flowborn-ad, pháp sư = flowborn-mid)
 # Cập nhật: quay lại bảng này (cuộn từ trên cùng, cuộn chậm, dừng ~1 giây mỗi màn; nên chụp thêm từng tab vai trò để bù dòng bị thiếu), chép lại các dòng theo đúng thứ tự trong game, rồi chạy: node tools/rank/emit.js
-trieuvan|Triệu Vân|Đấu sĩ|T0|54,27|30,25|16,47
-tamyn|Tamyn|Đấu sĩ|T3|54,14|4,19|20,16
-omega|Omega|Đỡ đòn|T4|54,07|2,55|0,61
-fennik|Fennik|Xạ thủ|T0|54,07|21,98|24,10
-evita|Evita|Pháp sư|T0|53,50|14,00|64,38
-erin|Erin|Xạ thủ|T2|53,46|11,56|2,68
-dyadia|Dyadia|Trợ thủ|T3|53,42|3,46|16,70
-dextra|Dextra|Đấu sĩ|T4|53,15|0,58|0,10
-butterfly|Butterfly|Sát thủ|T0|53,09|24,40|41,91
-flowborn-mid|Flowborn|Pháp sư|T4|52,97|1,18|0,98
-moren|Moren|Xạ thủ|T3|52,87|5,07|0,87
-marja|Marja|Pháp sư|T2|52,84|7,34|8,13
-preyta|Preyta|Pháp sư|T3|52,56|4,59|1,13
-zata|Zata|Sát thủ|T0|52,41|10,85|57,58
-flowborn-ad|Flowborn|Xạ thủ|T0|52,39|17,61|27,58
-helen|Helen|Trợ thủ|T4|52,30|2,27|1,43
-teemee|TeeMee|Trợ thủ|T4|52,25|1,09|0,46
-dirak|Dirak|Pháp sư|T4|52,24|2,88|0,20
-ybneth|Y'bneth|Đỡ đòn|T2|52,18|6,47|10,64
-thorne|Thorne|Xạ thủ|T4|52,18|1,89|0,10
-xeniel|Xeniel|Đỡ đòn|T4|52,15|1,67|0,10
-lumburr|Lumburr|Trợ thủ|T4|52,05|0,99|0,10
-rourke|Rourke|Đấu sĩ|T4|51,95|1,09|0,10
-roxie|Roxie|Đỡ đòn|T4|51,77|1,96|0,61
-cresht|Cresht|Trợ thủ|T3|51,74|5,04|0,44
-azzenka|Azzen'Ka|Pháp sư|T2|51,59|6,65|0,65
-volkath|Volkath|Đấu sĩ|T2|51,56|5,25|12,16
-baldum|Baldum|Đỡ đòn|T2|51,39|7,59|4,18
-arduin|Arduin|Đỡ đòn|T3|51,36|5,84|0,19
-max|Max|Đỡ đòn|T4|51,32|1,47|0,12
-veres|Veres|Đấu sĩ|T2|51,30|14,19|0,72
-astrid|Astrid|Đấu sĩ|T3|51,27|3,70|0,59
-lorion|Lorion|Pháp sư|T3|51,27|4,41|0,76
-telannas|Tel'Annas|Xạ thủ|T1|51,17|19,67|1,57
-ming|Ming|Trợ thủ|T4|51,11|0,71|0,10
-wisp|Wisp|Xạ thủ|T4|50,97|1,64|0,10
-thane|Thane|Đỡ đòn|T3|50,87|4,87|0,29
-arthur|Arthur|Đấu sĩ|T1|50,85|17,26|1,86
-darcy|D'Arcy|Pháp sư|T2|50,80|6,87|17,31
-kahlii|Kahlii|Pháp sư|T3|50,76|4,35|0,23
-chaugnar|Chaugnar|Đỡ đòn|T3|50,65|4,05|1,68
-edras|Edras|Đấu sĩ|T1|50,58|14,94|11,06
-goverra|Goverra|Pháp sư|T2|50,58|6,87|13,66
-zip|Zip|Trợ thủ|T4|50,57|2,06|5,11
-yorn|Yorn|Xạ thủ|T2|50,52|11,55|0,55
-valhein|Valhein|Xạ thủ|T0|50,51|28,59|4,58
-laville|Laville|Xạ thủ|T3|50,51|4,86|0,12
-mina|Mina|Đỡ đòn|T2|50,40|8,48|1,01
-alice|Alice|Trợ thủ|T2|50,37|12,96|4,00
-quillen|Quillen|Sát thủ|T2|50,26|7,31|1,73
-sinestrea|Sinestrea|Sát thủ|T2|50,25|6,65|4,47
-lubo|Lữ Bố|Đấu sĩ|T3|50,11|4,54|0,69
-allain|Allain|Đấu sĩ|T2|50,06|12,61|3,82
-wiro|Wiro|Đỡ đòn|T4|50,04|0,67|0,10
-sephera|Sephera|Pháp sư|T4|50,01|0,99|0,10
-ilumia|Ilumia|Pháp sư|T2|49,94|6,50|0,35
-bijan|Bijan|Đấu sĩ|T2|49,89|11,45|4,06
-ryoma|Ryoma|Đấu sĩ|T2|49,88|10,34|1,21
-airi|Airi|Đấu sĩ|T2|49,87|6,53|0,26
-krizzix|Krizzix|Trợ thủ|T3|49,81|3,33|15,77
-qi|Qi|Đấu sĩ|T3|49,78|3,62|0,10
-annette|Annette|Trợ thủ|T2|49,77|7,24|30,25
-boltbaron|Bolt Baron|Đấu sĩ|T2|49,69|10,34|1,31
-richter|Richter|Đấu sĩ|T2|49,68|8,57|0,93
-ata|Ata|Đỡ đòn|T4|49,61|1,12|0,12
-taara|Taara|Đỡ đòn|T2|49,57|10,58|3,97
-arum|Arum|Trợ thủ|T3|49,56|3,90|17,18
-rouie|Rouie|Trợ thủ|T3|49,54|3,41|19,81
-enzo|Enzo|Sát thủ|T2|49,54|6,24|15,94
-biron|Biron|Đấu sĩ|T3|49,54|4,98|0,59
-slimz|Slimz|Xạ thủ|T2|49,47|5,99|0,14
-tachi|Tachi|Đấu sĩ|T3|49,46|3,91|0,11
-ignis|Ignis|Pháp sư|T3|49,44|3,55|0,30
-ormarr|Ormarr|Đỡ đòn|T4|49,41|1,66|0,10
-zill|Zill|Sát thủ|T3|49,41|4,64|0,17
-dieuthuyen|Điêu Thuyền|Pháp sư|T2|49,40|6,66|0,52
-teeri|Teeri|Xạ thủ|T4|49,38|2,31|0,10
-toro|Toro|Đỡ đòn|T0|49,36|22,14|6,91
-grakk|Grakk|Trợ thủ|T1|49,16|12,66|34,88
-florentino|Florentino|Đấu sĩ|T0|49,12|18,07|28,52
-amily|Amily|Đấu sĩ|T3|49,11|3,58|0,10
-celica|Celica|Xạ thủ|T4|49,02|0,61|0,10
-veera|Veera|Pháp sư|T1|49,01|17,47|15,54
-omen|Omen|Đấu sĩ|T3|49,01|4,00|0,35
-iggy|Iggy|Pháp sư|T4|48,98|2,18|0,10
-bonnie|Bonnie|Pháp sư|T3|48,94|3,24|0,52
-maloch|Maloch|Đấu sĩ|T2|48,91|10,38|1,04
-natalya|Natalya|Pháp sư|T0|48,91|21,51|6,90
-nakroth|Nakroth|Sát thủ|T0|48,89|20,31|13,56
-yena|Yena|Đấu sĩ|T3|48,88|4,68|0,39
-dolia|Dolia|Trợ thủ|T1|48,77|7,68|55,41
-ishar|Ishar|Pháp sư|T3|48,77|3,46|0,40
-violet|Violet|Xạ thủ|T0|48,73|22,48|0,66
-aleister|Aleister|Pháp sư|T2|48,66|5,54|38,13
-keera|Keera|Sát thủ|T2|48,64|7,11|0,66
-skud|Skud|Đấu sĩ|T4|48,54|2,77|0,27
-kaine|Kaine|Sát thủ|T2|48,53|6,70|10,67
-krixi|Krixi|Pháp sư|T1|48,52|16,51|0,70
-errol|Errol|Đấu sĩ|T2|48,44|6,08|0,57
-ngokhong|Ngộ Không|Sát thủ|T0|48,31|22,19|9,27
-murad|Murad|Sát thủ|T1|48,30|17,07|18,31
-lauriel|Lauriel|Pháp sư|T3|48,23|5,27|1,50
-liliana|Liliana|Pháp sư|T2|48,20|8,10|0,33
-yue|Yue|Pháp sư|T0|48,15|16,35|38,60
-mganga|Mganga|Pháp sư|T3|48,12|5,36|0,53
-kriknak|Kriknak|Sát thủ|T4|48,10|2,15|0,10
-raz|Raz|Sát thủ|T1|48,07|16,85|3,06
-tulen|Tulen|Pháp sư|T2|48,02|8,36|0,31
-hayate|Hayate|Xạ thủ|T0|47,95|25,92|11,07
-bright|Bright|Sát thủ|T4|47,93|2,35|0,10
-zephys|Zephys|Đấu sĩ|T2|47,91|6,75|0,15
-elsu|Elsu|Xạ thủ|T1|47,85|15,05|22,48
-gildur|Gildur|Pháp sư|T1|47,77|15,56|14,24
-heino|Heino|Pháp sư|T3|47,68|5,10|2,30
-zuka|Zuka|Đấu sĩ|T2|47,65|10,94|0,27
-lindis|Lindis|Xạ thủ|T4|47,40|1,51|0,14
-stuart|Stuart|Xạ thủ|T2|47,17|7,09|2,81
-capheny|Capheny|Xạ thủ|T3|47,15|4,92|0,20
-jinna|Jinna|Pháp sư|T4|46,99|0,72|0,10
-billow|Billow|Sát thủ|T2|46,84|11,85|3,35
-kilgroth|Kil'Groth|Đấu sĩ|T3|46,83|4,39|0,87
-paine|Paine|Sát thủ|T2|46,80|6,71|1,79
-wonderwoman|Wonder Woman|Đấu sĩ|T4|46,79|0,48|0,10
-aoi|Aoi|Sát thủ|T3|46,75|3,27|1,39
-elandorr|Eland'orr|Xạ thủ|T3|46,63|4,09|0,17
-aya|Aya|Trợ thủ|T0|46,61|10,67|70,21
-charlotte|Charlotte|Đấu sĩ|T4|46,49|0,49|0,10
-yan|Yan|Đấu sĩ|T4|46,32|2,43|0,19
-theflash|The Flash|Sát thủ|T4|45,62|0,98|0,22
-superman|Superman|Đấu sĩ|T4|44,98|0,41|0,38
+omega|Omega|Đỡ đòn|T4|54,50|2,60|0,69
+dextra|Dextra|Đấu sĩ|T4|53,80|0,62|0,10
+dyadia|Dyadia|Trợ thủ|T3|53,70|3,76|19,12
+fennik|Fennik|Xạ thủ|T0|53,57|21,37|34,67
+marja|Marja|Pháp sư|T2|53,47|7,75|8,24
+trieuvan|Triệu Vân|Đấu sĩ|T0|53,40|26,44|9,76
+erin|Erin|Xạ thủ|T2|53,23|12,40|2,75
+evita|Evita|Pháp sư|T0|53,16|13,93|65,35
+moren|Moren|Xạ thủ|T3|53,03|5,12|0,75
+rourke|Rourke|Đấu sĩ|T4|53,02|1,08|0,10
+dirak|Dirak|Pháp sư|T3|52,58|3,15|0,21
+flowborn-mid|Flowborn|Pháp sư|T4|52,54|1,15|1,00
+zata|Zata|Sát thủ|T0|52,46|10,55|57,47
+lubo|Lữ Bố|Đấu sĩ|T2|52,29|6,74|1,34
+sinestrea|Sinestrea|Sát thủ|T2|52,24|7,16|5,30
+thorne|Thorne|Xạ thủ|T4|52,21|2,00|0,10
+ming|Ming|Trợ thủ|T4|52,17|0,65|0,10
+max|Max|Đỡ đòn|T4|52,14|1,40|0,12
+flowborn-ad|Flowborn|Xạ thủ|T0|52,14|19,49|29,82
+helen|Helen|Trợ thủ|T4|52,13|2,20|1,51
+baldum|Baldum|Đỡ đòn|T2|52,09|10,39|14,96
+teemee|TeeMee|Trợ thủ|T4|52,02|1,69|0,75
+ybneth|Y'bneth|Đỡ đòn|T2|52,02|7,94|12,26
+astrid|Astrid|Đấu sĩ|T3|51,99|3,46|0,48
+preyta|Preyta|Pháp sư|T3|51,84|4,72|0,93
+xeniel|Xeniel|Đỡ đòn|T4|51,76|1,50|0,10
+lorion|Lorion|Pháp sư|T3|51,53|4,96|0,92
+cresht|Cresht|Trợ thủ|T3|51,49|5,58|0,51
+veres|Veres|Đấu sĩ|T2|51,47|14,47|0,72
+lumburr|Lumburr|Trợ thủ|T4|51,41|0,92|0,10
+volkath|Volkath|Đấu sĩ|T2|51,32|5,30|11,30
+alice|Alice|Trợ thủ|T1|51,15|14,82|6,76
+wiro|Wiro|Đỡ đòn|T4|51,15|0,71|0,11
+wisp|Wisp|Xạ thủ|T4|51,13|2,00|0,10
+darcy|D'Arcy|Pháp sư|T2|51,12|7,04|17,27
+arthur|Arthur|Đấu sĩ|T1|51,09|16,64|1,80
+thane|Thane|Đỡ đòn|T3|51,03|5,47|0,34
+butterfly|Butterfly|Sát thủ|T0|50,96|18,30|19,51
+telannas|Tel'Annas|Xạ thủ|T1|50,92|17,63|1,45
+edras|Edras|Đấu sĩ|T1|50,91|17,23|14,69
+azzenka|Azzen'Ka|Pháp sư|T2|50,84|6,59|0,70
+arduin|Arduin|Đỡ đòn|T3|50,70|5,25|0,16
+yorn|Yorn|Xạ thủ|T2|50,61|10,67|0,52
+sephera|Sephera|Pháp sư|T4|50,58|0,89|0,10
+chaugnar|Chaugnar|Đỡ đòn|T3|50,52|3,98|1,94
+laville|Laville|Xạ thủ|T3|50,50|4,83|0,12
+quillen|Quillen|Sát thủ|T2|50,49|7,74|1,81
+valhein|Valhein|Xạ thủ|T0|50,47|24,64|2,77
+airi|Airi|Đấu sĩ|T2|50,45|7,96|0,27
+zip|Zip|Trợ thủ|T4|50,39|2,13|5,95
+keera|Keera|Sát thủ|T2|50,39|8,71|1,06
+kahlii|Kahlii|Pháp sư|T3|50,38|4,24|0,21
+mina|Mina|Đỡ đòn|T2|50,38|8,00|1,05
+boltbaron|Bolt Baron|Đấu sĩ|T2|50,35|7,27|0,79
+goverra|Goverra|Pháp sư|T2|50,21|6,65|12,55
+ignis|Ignis|Pháp sư|T4|50,19|2,17|0,10
+rouie|Rouie|Trợ thủ|T3|50,17|3,13|17,87
+ilumia|Ilumia|Pháp sư|T3|50,14|5,50|0,29
+qi|Qi|Đấu sĩ|T3|50,06|3,67|0,10
+taara|Taara|Đỡ đòn|T2|49,98|9,59|3,55
+enzo|Enzo|Sát thủ|T2|49,97|6,73|16,54
+aoi|Aoi|Sát thủ|T3|49,94|3,26|0,49
+roxie|Roxie|Đỡ đòn|T3|49,92|2,98|0,80
+ryoma|Ryoma|Đấu sĩ|T2|49,91|11,43|1,05
+slimz|Slimz|Xạ thủ|T2|49,89|6,03|0,14
+bijan|Bijan|Đấu sĩ|T2|49,85|10,36|3,22
+annette|Annette|Trợ thủ|T2|49,80|7,39|33,82
+zill|Zill|Sát thủ|T3|49,79|4,54|0,17
+allain|Allain|Đấu sĩ|T2|49,62|11,24|3,61
+tachi|Tachi|Đấu sĩ|T3|49,62|4,40|0,12
+ata|Ata|Đỡ đòn|T4|49,61|1,23|0,12
+yena|Yena|Đấu sĩ|T3|49,59|4,29|0,11
+nakroth|Nakroth|Sát thủ|T0|49,58|18,85|9,04
+richter|Richter|Đấu sĩ|T2|49,58|9,74|1,13
+krizzix|Krizzix|Trợ thủ|T3|49,50|3,22|18,68
+celica|Celica|Xạ thủ|T4|49,49|0,57|0,10
+teeri|Teeri|Xạ thủ|T4|49,48|2,17|0,10
+toro|Toro|Đỡ đòn|T0|49,34|22,83|6,71
+violet|Violet|Xạ thủ|T0|49,33|22,42|0,61
+skud|Skud|Đấu sĩ|T3|49,33|3,48|0,48
+amily|Amily|Đấu sĩ|T4|49,28|2,80|0,10
+grakk|Grakk|Trợ thủ|T1|49,24|12,73|33,18
+biron|Biron|Đấu sĩ|T3|49,24|5,08|0,50
+tulen|Tulen|Pháp sư|T2|49,19|8,80|0,31
+arum|Arum|Trợ thủ|T3|49,18|3,64|16,91
+mganga|Mganga|Pháp sư|T3|49,12|5,62|0,82
+maloch|Maloch|Đấu sĩ|T2|49,03|10,73|1,27
+ormarr|Ormarr|Đỡ đòn|T4|49,02|1,43|0,10
+veera|Veera|Pháp sư|T1|48,98|17,31|14,62
+iggy|Iggy|Pháp sư|T4|48,97|2,36|0,11
+florentino|Florentino|Đấu sĩ|T0|48,94|19,35|29,55
+omen|Omen|Đấu sĩ|T3|48,90|4,68|0,38
+dieuthuyen|Điêu Thuyền|Pháp sư|T3|48,84|5,51|0,48
+dolia|Dolia|Trợ thủ|T1|48,79|7,34|59,51
+ngokhong|Ngộ Không|Sát thủ|T0|48,63|22,36|8,85
+natalya|Natalya|Pháp sư|T0|48,62|19,53|5,96
+kriknak|Kriknak|Sát thủ|T4|48,56|2,49|0,10
+billow|Billow|Sát thủ|T2|48,54|12,89|3,81
+kaine|Kaine|Sát thủ|T2|48,47|6,22|9,63
+krixi|Krixi|Pháp sư|T1|48,45|15,24|0,69
+capheny|Capheny|Xạ thủ|T3|48,43|4,74|0,17
+aleister|Aleister|Pháp sư|T2|48,42|5,05|37,63
+zephys|Zephys|Đấu sĩ|T2|48,39|8,97|0,18
+murad|Murad|Sát thủ|T0|48,38|17,94|17,56
+bonnie|Bonnie|Pháp sư|T3|48,37|3,22|0,53
+bright|Bright|Sát thủ|T4|48,29|2,23|0,10
+liliana|Liliana|Pháp sư|T2|48,28|9,37|0,37
+lauriel|Lauriel|Pháp sư|T3|48,24|5,06|1,32
+ishar|Ishar|Pháp sư|T3|48,23|2,98|0,35
+hayate|Hayate|Xạ thủ|T0|48,22|26,98|10,08
+errol|Errol|Đấu sĩ|T2|48,07|5,74|0,52
+raz|Raz|Sát thủ|T1|48,03|17,41|2,88
+zuka|Zuka|Đấu sĩ|T2|48,03|11,64|0,28
+elsu|Elsu|Xạ thủ|T1|47,98|16,07|21,22
+yue|Yue|Pháp sư|T0|47,95|17,26|37,65
+heino|Heino|Pháp sư|T3|47,87|5,00|2,22
+lindis|Lindis|Xạ thủ|T4|47,86|1,49|0,14
+elandorr|Eland'orr|Xạ thủ|T3|47,82|4,50|0,18
+jinna|Jinna|Pháp sư|T4|47,76|0,71|0,10
+wonderwoman|Wonder Woman|Đấu sĩ|T4|47,75|0,52|0,10
+paine|Paine|Sát thủ|T2|47,52|5,93|1,47
+gildur|Gildur|Pháp sư|T1|47,39|14,47|13,41
+stuart|Stuart|Xạ thủ|T2|47,00|6,92|2,64
+kilgroth|Kil'Groth|Đấu sĩ|T3|46,86|3,96|0,81
+aya|Aya|Trợ thủ|T0|46,76|10,35|72,32
+yan|Yan|Đấu sĩ|T4|46,69|1,99|0,16
+charlotte|Charlotte|Đấu sĩ|T4|46,62|0,50|0,10
+theflash|The Flash|Sát thủ|T4|45,73|1,06|0,24
+superman|Superman|Đấu sĩ|T4|44,91|0,48|0,40
+tamyn|Tamyn|Đấu sĩ|T3|54,14|4,19|20,16|13/12/2026
