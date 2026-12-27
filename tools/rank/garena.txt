@@ -1,12 +1,13 @@
 # Tỉ lệ thắng / chọn / cấm game rank, lấy từ GAME Liên Quân Mobile của Garena.
 # Nguồn: trong game → Cẩm nang → Bảng Phân Bậc Tướng, bộ lọc "Đấu hạng (Tất cả)", sắp theo "Tỷ lệ thắng" giảm dần.
-# Ghi ngày 27/12/2026 từ video quay màn hình điện thoại của chủ web (41 giây, 2520×1080): 129 dòng từ Omega tới dòng cuối (Superman). Video bắt đầu dưới dòng đầu bảng nên thiếu Tamyn.
-# Tổng 130 dòng = 129 tướng (Flowborn xạ thủ và pháp sư là hai dòng), trong đó Tamyn giữ số ngày 13/12/2026 (dòng 8 cột ở cuối).
+# Ghi ngày 27/12/2026 từ video quay màn hình điện thoại của chủ web (41 giây, 2520×1080, 129 dòng từ Omega tới Superman) và một ảnh chụp đầu bảng cùng ngày (dòng Tamyn; Omega, Dextra, Dyadia trong ảnh khớp video).
+# Tổng 130 dòng = 129 tướng (Flowborn xạ thủ và pháp sư là hai dòng), đủ như các lần trước.
 # Màn hình KHÔNG ghi số trận và ngày cập nhật của bảng. Cột "Garena" là bậc T0 (mạnh nhất) đến T4 do Garena xếp.
 # Số giữ nguyên dạng trong game (dấu phẩy thập phân). Đã kiểm: thắng giảm dần đúng thứ tự; mọi dòng khớp một tướng của web; 26 dòng chênh nhiều so với bảng 13/12 (thắng >1 điểm, chọn >3, cấm >5 hoặc đổi bậc), 25 dòng đọc lại ở khung hình khác khớp từng chữ số, riêng Capheny chỉ có một khung rõ.
-# Dòng 8 cột (thêm ngày dd/mm/yyyy ở cột 8, đặt cuối file) = tướng không có trong bảng lần ghi này, giữ số lần đọc trước kèm ngày đó; hiện dùng cho Tamyn.
+# Dòng 8 cột (thêm ngày dd/mm/yyyy ở cột 8, đặt cuối file) = tướng không có trong bảng lần ghi này, giữ số lần đọc trước kèm ngày đó; hiện chưa dùng dòng nào.
 # Định dạng: khoá|tên|vai trò|Garena|thắng %|chọn %|cấm %    (khoá = tên bỏ dấu a–z; Flowborn xạ thủ = flowborn-ad, pháp sư = flowborn-mid)
 # Cập nhật: quay lại bảng này (cuộn từ trên cùng, cuộn chậm, dừng ~1 giây mỗi màn; nên chụp thêm từng tab vai trò để bù dòng bị thiếu), chép lại các dòng theo đúng thứ tự trong game, rồi chạy: node tools/rank/emit.js
+tamyn|Tamyn|Đấu sĩ|T2|55,33|4,49|23,75
 omega|Omega|Đỡ đòn|T4|54,50|2,60|0,69
 dextra|Dextra|Đấu sĩ|T4|53,80|0,62|0,10
 dyadia|Dyadia|Trợ thủ|T3|53,70|3,76|19,12
@@ -136,4 +137,3 @@ yan|Yan|Đấu sĩ|T4|46,69|1,99|0,16
 charlotte|Charlotte|Đấu sĩ|T4|46,62|0,50|0,10
 theflash|The Flash|Sát thủ|T4|45,73|1,06|0,24
 superman|Superman|Đấu sĩ|T4|44,91|0,48|0,40
-tamyn|Tamyn|Đấu sĩ|T3|54,14|4,19|20,16|13/12/2026

@@ -157,7 +157,7 @@ const errs = [], log = (...a) => console.log(...a);
     if (rk.n < minRows) bad(`Số liệu Game rank chỉ có ${rk.n} dòng`);
     if (rk.hasN) bad('Số liệu Game rank vẫn còn cột Trận');
     if (!rk.hasGt || rk.gtN < minRows) bad(`Số liệu Game rank thiếu cột Garena (${rk.gtN} ô)`);
-    if (rk.tam && !/^T3\s*\*$/.test(rk.tam)) bad(`Tamyn bậc Garena hiện "${rk.tam}", cần T3 kèm dấu * (bảng 27/12 giữ số Tamyn ngày 13/12)`);
+    if (rk.tam && rk.tam !== 'T2') bad(`Tamyn bậc Garena hiện "${rk.tam}", cần T2`);
     if (!/Garena/.test(rk.cap) || !/vào điểm tier/.test(rk.cap)) bad('Số liệu Game rank thiếu dòng ghi nguồn');
     if (rk.nak && !/^49,6/.test(rk.nak)) bad(`Nakroth Game rank hiện "${rk.nak}", cần 49,6`);
     // Flowborn có hai dạng với số khác nhau: xạ thủ (Rồng) 52,14 / pháp sư (Giữa) 52,54 (bảng 27/12)
