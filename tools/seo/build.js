@@ -42,7 +42,7 @@ const affShort = n => n.replace(/\s*\(.*$/, '');
 const affBox = () => affItems.length ? `<aside class="aff" aria-label="Phụ kiện gợi ý, có liên kết tiếp thị"><p class="aff-t"><span class="aff-l">Liên kết tiếp thị</span>Phụ kiện cho người chơi trên điện thoại</p><ul>${affFeat.map(x => `<li><a href="${esc(x.url)}" rel="${AFFREL}" target="_blank"><b>${esc(affShort(x.name))}</b><span>Xem trên ${esc(x.shop)} →</span></a></li>`).join('')}</ul><p class="aff-s">Mua qua các liên kết này, người duy trì web có thể nhận hoa hồng, giá bạn trả không đổi. <a href="/phu-kien/">Xem tất cả phụ kiện</a></p></aside>` : '';
 // số ?v= của index.html: dùng cho page.css, game.css, data.js, game.js để trình duyệt tải bản mới khi đổi
 const VER = (index.match(/assets\/app\.js\?v=(\d+)/) || [])[1] || '';
-const NAVF = `<a href="/doan-tuong/">Đoán tướng</a> · <a href="/gioi-thieu/">Giới thiệu</a> · <a href="/phuong-phap/">Phương pháp</a> · <a href="/ban-cap-nhat/">Bản cập nhật</a> · <a href="/bai-viet/">Bài viết</a>${affItems.length ? ' · <a href="/phu-kien/">Phụ kiện</a>' : ''} · <a href="/lien-he/">Liên hệ</a> · <a href="/quyen-rieng-tu/">Quyền riêng tư</a>`;
+const NAVF = `<a href="/doan-tuong/">Đoán tướng</a>&nbsp;· <a href="/gioi-thieu/">Giới thiệu</a>&nbsp;· <a href="/phuong-phap/">Phương pháp</a>&nbsp;· <a href="/ban-cap-nhat/">Bản cập nhật</a>&nbsp;· <a href="/bai-viet/">Bài viết</a>${affItems.length ? '&nbsp;· <a href="/phu-kien/">Phụ kiện</a>' : ''}&nbsp;· <a href="/lien-he/">Liên hệ</a>&nbsp;· <a href="/quyen-rieng-tu/">Quyền riêng tư</a>`;
 const pageShell = ({ title, desc, path: pth, h1, over, body, og = 'website', ld = [], css = '', bodyCls = '', nav = '', img = '/og.jpg' }) => `<!doctype html>
 <html lang="vi">
 <head>
@@ -77,7 +77,7 @@ ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x)}</script>`
 ${body}
 <a class="go" href="/">Mở Bảng Tier →</a>
 </main>
-<footer><a href="/">Bảng Tier Liên Quân</a> · ${NAVF}<br>Dữ liệu cập nhật ${upd}. Hình tướng thuộc bản quyền Garena / TiMi Studio.</footer>
+<footer><a href="/">Bảng Tier Liên Quân</a>&nbsp;· ${NAVF}<br>Dữ liệu cập nhật ${upd}. Hình tướng thuộc bản quyền Garena / TiMi Studio.</footer>
 </body>
 </html>
 `;
@@ -268,7 +268,7 @@ ${peers.length ? `<h2>Cùng tier ${h.tier} ở ${esc(L)}</h2><ul class="links">$
 <a class="go" href="/#tuong-${h.id}">Mở ${esc(h.name)} trên Bảng Tier →</a>
 ${affBox()}
 </main>
-<footer><a href="/">Bảng Tier Liên Quân</a> · ${NAVF}<br>Dữ liệu cập nhật ${upd}. Hình tướng thuộc bản quyền Garena / TiMi Studio.</footer>
+<footer><a href="/">Bảng Tier Liên Quân</a>&nbsp;· ${NAVF}<br>Dữ liệu cập nhật ${upd}. Hình tướng thuộc bản quyền Garena / TiMi Studio.</footer>
 </body>
 </html>
 `;
